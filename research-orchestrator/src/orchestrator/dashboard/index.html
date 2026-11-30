@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontier Computational Research Orchestrator</title>
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --err: #f85149; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 20px; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { background: #21262d; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    button.danger { background: #491a1c; border-color: var(--err); color: #ffdcd7; }
+    button.primary { background: #1f6feb; border-color: #388bfd; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #21262d; border: 1px solid var(--border); }
+    .pill.ok { color: var(--ok); border-color: var(--ok); }
+    .pill.warn { color: var(--warn); border-color: var(--warn); }
+    form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    select, input { background: #0d1117; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
+    input[type="text"] { flex: 1; min-width: 240px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Frontier Computational Research Orchestrator</h1>
+      <div id="provider-line" style="color: var(--muted); font-size: 0.85rem;">Loading...</div>
+    </div>
+    <div class="controls">
+      <button onclick="sendControl('pause')">Pause</button>
+      <button onclick="sendControl('resume')">Resume</button>
+      <button onclick="sendControl('cancel')">Cancel</button>
+      <button class="danger" onclick="sendControl('emergency_stop')">Emergency Stop</button>
+    </div>
+  </header>
+
+  <section class="card" style="margin-bottom: 16px;">
+    <div class="stat-label">Submit Research Question</div>
+    <form onsubmit="submitQuestion(event)">
+      <select id="domain">
+        <option value="materials_science">Materials Science</option>
+        <option value="defensive_cybersecurity">Defensive Cybersecurity</option>
+        <option value="ai_safety">AI Safety &amp; Reliability</option>
+        <option value="computational_biology">Computational Biology</option>
+        <option value="quantum_numerical">Quantum &amp; Numerical Methods</option>
+        <option value="distributed_infra">Distributed Research Infra</option>
+      </select>
+      <input id="question_text" type="text" placeholder="Enter falsifiable research question..." required />
+      <button class="primary" type="submit">Run 6-Stage Pipeline</button>
+    </form>
+  </section>
+
+  <section class="grid" id="stats-grid"></section>
+
+  <section class="two-col">
+    <div class="card">
+      <div class="stat-label">Ranked Research Questions &amp; Opportunities</div>
+      <table id="questions-table"></table>
+    </div>
+    <div class="card">
+      <div class="stat-label">Pending Approvals</div>
+      <table id="approvals-table"></table>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <div class="stat-label">Discovered Datasets &amp; Verified Sources</div>
+      <table id="datasets-table"></table>
+    </div>
+    <div class="card">
+      <div class="stat-label">Hypotheses, Experiments &amp; Research Gaps</div>
+      <table id="hypotheses-table"></table>
+    </div>
+  </section>
+
+  <script>
+    async function refresh() {
+      const res = await fetch('/api/dashboard');
+      const d = await res.json();
+      document.getElementById('provider-line').textContent =
+        `Provider: ${d.controls.provider} | Paused: ${d.controls.paused} | Emergency Stop: ${d.controls.emergency_stop}`;
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="card"><div class="stat-label">Budget Spend</div><div class="stat-val">$${d.budget.global_spend_usd.toFixed(4)} / $${d.budget.global_limit_usd.toFixed(2)}</div></div>
+        <div class="card"><div class="stat-label">Total Tokens</div><div class="stat-val">${d.budget.total_tokens.toLocaleString()}</div></div>
+        <div class="card"><div class="stat-label">Swarm Runs</div><div class="stat-val">${d.swarm_runs.length}</div></div>
+        <div class="card"><div class="stat-label">Knowledge Graph Edges</div><div class="stat-val">${d.storage.relationship_edges}</div></div>
+        <div class="card"><div class="stat-label">Object Storage (${d.storage.backend})</div><div class="stat-val">${(d.storage.total_bytes/1024).toFixed(1)} KB</div></div>
+      `;
+      document.getElementById('questions-table').innerHTML =
+        `<tr><th>Domain</th><th>Question</th><th>Score</th><th>Status</th></tr>` +
+        d.questions.map(q => `<tr><td>${q.domain}</td><td>${q.question_text}</td><td><b>${q.opportunity_score ?? '-'}</b></td><td><span class="pill ok">${q.status}</span></td></tr>`).join('');
+      document.getElementById('approvals-table').innerHTML =
+        `<tr><th>Action</th><th>Summary</th><th>Status</th><th>Decision</th></tr>` +
+        d.approvals.map(a => `<tr><td>${a.action_type}</td><td>${a.summary}</td><td><span class="pill warn">${a.status}</span></td><td>${a.status==='pending' ? `<button onclick="decide('${a.id}','approve')">Approve</button> <button onclick="decide('${a.id}','reject')">Reject</button>` : '-'}</td></tr>`).join('');
+      document.getElementById('datasets-table').innerHTML =
+        `<tr><th>Dataset</th><th>License</th><th>Size (MB)</th></tr>` +
+        d.datasets.map(ds => `<tr><td>${ds.name}</td><td>${ds.license}</td><td>${ds.size_mb}</td></tr>`).join('');
+      document.getElementById('hypotheses-table').innerHTML =
+        `<tr><th>Hypothesis / Gap</th><th>Epistemic</th><th>Verdict</th></tr>` +
+        d.hypotheses.map(h => `<tr><td>${h.title}</td><td>${h.epistemic_status}</td><td><span class="pill">${h.verification_status}</span></td></tr>`).join('') +
+        d.research_gaps.map(g => `<tr><td>Gap: ${g.title}</td><td>EIG: ${g.eig}</td><td><span class="pill warn">${g.status}</span></td></tr>`).join('');
+    }
+    async function submitQuestion(e) {
+      e.preventDefault();
+      await fetch('/api/questions', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          domain: document.getElementById('domain').value,
+          question_text: document.getElementById('question_text').value,
+          run_immediately: true
+        })
+      });
+      document.getElementById('question_text').value = '';
+      await refresh();
+    }
+    async function sendControl(action) {
+      await fetch('/api/control/' + action, { method: 'POST' });
+      await refresh();
+    }
+    async function decide(id, decision) {
+      await fetch(`/api/approvals/${id}/${decision}`, { method: 'POST' });
+      await refresh();
+    }
+    refresh();
+  </script>
+</body>
+</html>

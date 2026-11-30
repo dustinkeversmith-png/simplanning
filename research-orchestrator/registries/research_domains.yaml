@@ -1,0 +1,89 @@
+domains:
+  defensive_cybersecurity:
+    name: Defensive Cybersecurity
+    safety_policy: "Restrict all experiments to authorized local sandboxes, intentionally vulnerable testbeds, and public benchmark datasets."
+    themes:
+      - Behavioral representation and compression of large codebases
+      - Semantic code relationship graphs
+      - Software supply-chain integrity and malicious modification detection
+      - Legacy dependency identification and vulnerability correlation
+      - Static and dynamic vulnerability detection
+      - Network anomaly detection using public and synthetic datasets
+      - Parser robustness testing in isolated, authorized environments
+      - Defensive threat modeling and mitigation assessment
+      - Neural network security and robustness evaluation
+    default_sources: [nvd, osv, github_advisories, cic_datasets, openalex]
+
+  ai_safety:
+    name: AI Safety & Reliability
+    safety_policy: "Focus on prompt injection defense, hallucination detection, tool-call authorization, and controlled alignment robustness benchmarks."
+    themes:
+      - Prompt injection detection and defense
+      - Unauthorized tool-call prevention
+      - System instruction confidentiality testing
+      - Hallucination detection
+      - Over-helpfulness evaluation
+      - Behavioral safety auditing
+      - Hidden-objective and unintended-behavior detection
+      - Multi-agent auditor and remediation architectures
+      - Adversarial robustness benchmarking in controlled environments
+      - Automated regression testing of alignment improvements
+    default_sources: [harmbench, agentdojo, openalex, arxiv, huggingface]
+
+  materials_science:
+    name: Materials Science
+    safety_policy: "Prioritize thermodynamic stability, synthesizability, precursor availability, and practical manufacturing pathways."
+    themes:
+      - Inverse crystal structure design
+      - Rare-earth-free permanent magnets
+      - High-performance solid-state battery electrolytes
+      - Crystal thermodynamic stability
+      - Manufacturability and synthesizability prediction
+      - Precursor availability and reaction pathway analysis
+      - Automated DFT and atomistic simulation
+      - Magnetic, electrical, mechanical and thermal property prediction
+      - Catalyst, polymer and nanomaterial screening
+      - Multi-fidelity computational screening
+    default_sources: [materials_project, cod, nomad, oqmd, matbench, matbench_discovery, openalex]
+
+  computational_biology:
+    name: Computational Biology & Therapeutic Safety
+    safety_policy: "All initial investigations must remain computational and emphasize therapeutic safety, validation, and uncertainty quantification."
+    themes:
+      - Multiscale biological simulation
+      - Therapeutic safety and efficacy modeling
+      - Computational pharmacokinetics
+      - Molecular binding and electronic structure calculations
+      - Simulated nonpathogenic genetic circuit behavior
+      - Organ-specific physiological models
+      - Cardiac, neurological and ocular therapeutic safety evaluation
+      - Quantum-classical molecular simulation
+      - Fragment decomposition and global interaction reconstruction
+      - Large biochemical network approximation
+    default_sources: [pubchem, chembl, tox21, comptox, biomodels, openalex]
+
+  quantum_numerical:
+    name: Quantum Computing & Numerical Methods
+    safety_policy: "Compare classical and quantum approaches rigorously to determine genuine advantage regimes."
+    themes:
+      - Active-space electronic structure calculations
+      - Fragment-based quantum simulation
+      - Tensor network approximations
+      - Distributed matrix computation
+      - Domain decomposition
+      - Multiscale model coupling
+      - Combinatorial optimization
+      - Classical versus quantum algorithm comparison
+    default_sources: [suitesparse, arxiv, openalex, zenodo]
+
+  distributed_infra:
+    name: Distributed Research Infrastructure
+    safety_policy: "Minimize dependence on local hardware/storage; enforce budget caps and zero-trust data ingestion."
+    themes:
+      - Affordable model inference routing
+      - Multi-agent orchestration
+      - Egress-free object storage
+      - Persistent research memory and knowledge graphs
+      - Automated evidence verification
+      - Reproducible simulation environments
+    default_sources: [openalex, crossref, datacite, zenodo, huggingface]

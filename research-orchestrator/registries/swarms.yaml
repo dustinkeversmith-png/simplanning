@@ -1,0 +1,60 @@
+swarms:
+  parallel_research_discovery:
+    swarm_type: ConcurrentWorkflow
+    description: Discover papers, datasets, and baseline algorithms in parallel.
+    agents: [SourceDiscovery, DatasetDiscovery, DatasetArchitect]
+    max_loops: 1
+
+  dataset_intelligence:
+    swarm_type: SequentialWorkflow
+    description: Discover datasets -> inspect schemas -> audit leakage & licensing.
+    agents: [DatasetDiscovery, DatasetArchitect, DatasetAuditor]
+    max_loops: 1
+
+  optimal_dataset_theory:
+    swarm_type: ConcurrentWorkflow
+    description: Derive the theoretically optimal dataset and identify missing variables/gaps.
+    agents: [SyntheticDataTheorist, DatasetAuditor]
+    max_loops: 1
+
+  scientific_hypothesis_generation:
+    swarm_type: SequentialWorkflow
+    description: Formalize mathematics -> generate falsifiable scientific hypotheses.
+    agents: [MathematicalFormalizer, HypothesisGenerator]
+    max_loops: 1
+
+  hypothesis_criticism:
+    swarm_type: DebateWithJudge
+    description: Adversarial critique and independent verification of proposed hypotheses.
+    agents: [HypothesisGenerator, CriticalReviewer, LiteratureVerifier]
+    max_loops: 1
+
+  experimental_design:
+    swarm_type: SequentialWorkflow
+    description: Design machine-readable experiment specification -> estimate compute/storage feasibility.
+    agents: [ExperimentDesigner, ComputationalFeasibilityAnalyst]
+    max_loops: 1
+
+  evidence_verification:
+    swarm_type: CouncilAsAJudge
+    description: Independent multi-agent verification of claims and evidence.
+    agents: [LiteratureVerifier, CriticalReviewer]
+    max_loops: 1
+
+  research_gap_identification:
+    swarm_type: ConcurrentWorkflow
+    description: Identify missing observables, data gaps, and high-information-gain follow-ups.
+    agents: [SyntheticDataTheorist, CriticalReviewer]
+    max_loops: 1
+
+  research_opportunity_prioritization:
+    swarm_type: CouncilAsAJudge
+    description: Score and rank research opportunities using the weighted information-gain formula.
+    agents: [ResearchOpportunityEvaluator, ComputationalFeasibilityAnalyst]
+    max_loops: 1
+
+  knowledge_consolidation:
+    swarm_type: SequentialWorkflow
+    description: Deduplicate entities and emit typed knowledge graph edges.
+    agents: [KnowledgeConsolidator]
+    max_loops: 1

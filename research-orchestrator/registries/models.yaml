@@ -1,0 +1,32 @@
+tiers:
+  cheap_fast:
+    preferred_models:
+      - openai/gpt-4o-mini
+      - google/gemini-2.0-flash-001
+      - gpt-4o-mini
+    require_structured_outputs: true
+    max_cost_per_1m_input_usd: 0.50
+
+  medium:
+    preferred_models:
+      - openai/gpt-4.1-mini
+      - anthropic/claude-3.5-haiku
+      - gpt-4.1-mini
+    require_structured_outputs: true
+    max_cost_per_1m_input_usd: 2.00
+
+  strong_reasoning:
+    preferred_models:
+      - openai/o3-mini
+      - anthropic/claude-3.7-sonnet
+      - gpt-4.1
+    require_structured_outputs: true
+    max_cost_per_1m_input_usd: 15.00
+
+  independent_verifier:
+    preferred_models:
+      - anthropic/claude-3.7-sonnet
+      - google/gemini-2.5-pro-preview
+      - gpt-4.1
+    require_structured_outputs: true
+    max_cost_per_1m_input_usd: 15.00

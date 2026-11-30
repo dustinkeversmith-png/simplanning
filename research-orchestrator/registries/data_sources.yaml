@@ -1,0 +1,145 @@
+sources:
+  openalex:
+    name: OpenAlex
+    url: https://openalex.org/
+    category: scientific_literature
+    access: REST API (free, no key required)
+    license: CC0
+  crossref:
+    name: Crossref
+    url: https://www.crossref.org/
+    category: scientific_literature
+    access: REST API (free)
+    license: Open metadata
+  arxiv:
+    name: arXiv
+    url: https://arxiv.org/
+    category: scientific_literature
+    access: OAI-PMH / API (free)
+    license: arXiv / CC licenses
+  datacite:
+    name: DataCite
+    url: https://datacite.org/
+    category: dataset_discovery
+    access: REST / GraphQL API
+    license: CC0
+  zenodo:
+    name: Zenodo
+    url: https://zenodo.org/
+    category: dataset_discovery
+    access: REST API (50 GB/record free)
+    license: Mixed open licenses
+  huggingface:
+    name: Hugging Face Datasets
+    url: https://huggingface.co/datasets
+    category: dataset_discovery
+    access: huggingface_hub / datasets SDK
+    license: Per-dataset
+  materials_project:
+    name: Materials Project
+    url: https://materialsproject.org/
+    category: crystal_structures
+    access: mp-api / REST API
+    license: CC-BY-4.0
+  cod:
+    name: Crystallography Open Database (COD)
+    url: https://www.crystallography.net/cod/
+    category: crystal_structures
+    access: HTTP / MySQL / rsync
+    license: Public Domain
+  nomad:
+    name: NOMAD
+    url: https://nomad-lab.eu/
+    category: materials_simulations
+    access: REST API
+    license: CC-BY-4.0
+  oqmd:
+    name: OQMD
+    url: https://oqmd.org/
+    category: materials_simulations
+    access: REST API / qmpy
+    license: Open academic
+  matbench:
+    name: Matbench
+    url: https://matbench.materialsproject.org/
+    category: materials_benchmarks
+    access: matminer / Python package
+    license: Modified BSD
+  matbench_discovery:
+    name: Matbench Discovery
+    url: https://matbench-discovery.materialsproject.org/
+    category: materials_benchmarks
+    access: GitHub / figshare
+    license: MIT
+  nvd:
+    name: National Vulnerability Database (NVD)
+    url: https://nvd.nist.gov/
+    category: software_security
+    access: REST API v2.0
+    license: Public Domain
+  osv:
+    name: Open Source Vulnerabilities (OSV)
+    url: https://osv.dev/
+    category: software_security
+    access: REST API / GCS bucket
+    license: Apache-2.0 / CC-BY
+  github_advisories:
+    name: GitHub Advisory Database
+    url: https://github.com/advisories
+    category: software_security
+    access: GraphQL / REST API
+    license: CC-BY-4.0
+  cic_datasets:
+    name: Canadian Institute for Cybersecurity Datasets
+    url: https://www.unb.ca/cic/datasets/
+    category: network_defense
+    access: HTTP download
+    license: Academic / research
+  harmbench:
+    name: HarmBench
+    url: https://www.harmbench.org/
+    category: ai_safety
+    access: GitHub repository
+    license: MIT
+  agentdojo:
+    name: AgentDojo
+    url: https://github.com/ethz-spylab/agentdojo
+    category: ai_safety
+    access: Python package / GitHub
+    license: MIT
+  pubchem:
+    name: PubChem
+    url: https://pubchem.ncbi.nlm.nih.gov/
+    category: chemistry
+    access: PUG REST API
+    license: Public Domain
+  chembl:
+    name: ChEMBL
+    url: https://www.ebi.ac.uk/chembl/
+    category: chemistry
+    access: REST API / SQLite dump
+    license: CC-BY-SA-3.0
+  tox21:
+    name: Tox21 Data & Tools
+    url: https://tox21.gov/data-and-tools/
+    category: therapeutic_safety
+    access: HTTP / SDF / CSV
+    license: Public Domain
+  comptox:
+    name: EPA CompTox Chemicals Dashboard
+    url: https://comptox.epa.gov/dashboard/
+    category: therapeutic_safety
+    access: REST API / Bulk CSV
+    license: Public Domain
+  biomodels:
+    name: BioModels
+    url: https://www.ebi.ac.uk/biomodels/
+    category: biological_simulation
+    access: REST API / SBML
+    license: CC0 / CC-BY
+  suitesparse:
+    name: SuiteSparse Matrix Collection
+    url: https://sparse.tamu.edu/
+    category: numerical_methods
+    access: HTTP / ssgetpy
+    license: Open academic

@@ -1,0 +1,56 @@
+# Secrets & credentials (never commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*secret*
+*credentials*
+
+# Local runtime databases & object storage
+data/
+objects/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Virtual environments & Python build/cache
+.venv/
+venv/
+env/
+sim_env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Large scientific datasets, archives & binaries
+*.zip
+*.tar.gz
+*.7z
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.pkml
+*.exe
+*.msi
+
+# OS, IDE & logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

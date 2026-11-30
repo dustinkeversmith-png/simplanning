@@ -1,0 +1,130 @@
+agents:
+  SourceDiscovery:
+    purpose: Discover peer-reviewed papers, preprints, codebases, and authoritative scientific references.
+    input_schema: ResearchQuestionInput
+    output_schema: AgentContributionEnvelope
+    model_tier: cheap_fast
+    capabilities: [structured_outputs]
+    permitted_tools: [registry_lookup]
+    max_loops: 1
+    evaluation_criteria: "Citations must include verifiable URLs/DOIs; never invent references."
+
+  DatasetDiscovery:
+    purpose: Discover public scientific datasets, licenses, access methods, and sample counts.
+    input_schema: ResearchQuestionInput
+    output_schema: AgentContributionEnvelope
+    model_tier: cheap_fast
+    capabilities: [structured_outputs]
+    permitted_tools: [registry_lookup]
+    max_loops: 1
+    evaluation_criteria: "Must report license, access mechanism, and known limitations before any bulk download."
+
+  DatasetArchitect:
+    purpose: Analyze dataset schemas, variables, units, missingness, and cross-dataset join keys.
+    input_schema: DatasetCatalogInput
+    output_schema: AgentContributionEnvelope
+    model_tier: medium
+    capabilities: [structured_outputs]
+    permitted_tools: [schema_inspector]
+    max_loops: 1
+    evaluation_criteria: "Features must include dtype, unit, role, and missing rate."
+
+  DatasetAuditor:
+    purpose: Audit dataset licensing, representativeness, data leakage, confounding variables, and bias.
+    input_schema: DatasetCatalogInput
+    output_schema: AgentContributionEnvelope
+    model_tier: strong_reasoning
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Explicitly distinguish absence of observation from impossibility."
+
+  SyntheticDataTheorist:
+    purpose: Derive the theoretically optimal dataset specification and physically valid synthetic data strategies.
+    input_schema: ResearchQuestionInput
+    output_schema: AgentContributionEnvelope
+    model_tier: strong_reasoning
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Must separate observable, simulatable, and missing latent variables."
+
+  MathematicalFormalizer:
+    purpose: Formulate rigorous mathematical models, invariants, constraints, and complexity bounds.
+    input_schema: ResearchQuestionInput
+    output_schema: AgentContributionEnvelope
+    model_tier: strong_reasoning
+    capabilities: [structured_outputs]
+    permitted_tools: [sympy, z3]
+    max_loops: 1
+    evaluation_criteria: "Include assumptions, variable definitions, and falsifiable boundary conditions."
+
+  HypothesisGenerator:
+    purpose: Generate novel, testable, falsifiable scientific hypotheses grounded in discovered evidence.
+    input_schema: DiscoveryBundleInput
+    output_schema: AgentContributionEnvelope
+    model_tier: strong_reasoning
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Every hypothesis must state a concrete falsifiable prediction."
+
+  ExperimentDesigner:
+    purpose: Produce machine-readable ExperimentSpec definitions with baselines, ablations, and validation splits.
+    input_schema: HypothesisInput
+    output_schema: AgentContributionEnvelope
+    model_tier: medium
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Status must be 'proposed' and execution_approved=false until reviewed."
+
+  ComputationalFeasibilityAnalyst:
+    purpose: Estimate CPU/GPU, memory, storage, runtime, and financial cost of proposed experiments.
+    input_schema: ExperimentSpecInput
+    output_schema: AgentContributionEnvelope
+    model_tier: medium
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Prefer cloud-native, low-local-footprint execution."
+
+  LiteratureVerifier:
+    purpose: Independently verify citations, claims, and evidence provenance against primary sources.
+    input_schema: ClaimsBundleInput
+    output_schema: AgentContributionEnvelope
+    model_tier: independent_verifier
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Flag unverified claims and distinguish observations from model predictions."
+
+  CriticalReviewer:
+    purpose: Construct counterexamples, identify leakage, and challenge hypotheses and experimental designs.
+    input_schema: HypothesisInput
+    output_schema: AgentContributionEnvelope
+    model_tier: independent_verifier
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Must identify concrete failure modes and uncertainty bounds."
+
+  KnowledgeConsolidator:
+    purpose: Deduplicate entities, synthesize typed relationship edges, and summarize research gaps.
+    input_schema: PipelineStateInput
+    output_schema: AgentContributionEnvelope
+    model_tier: cheap_fast
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Maintain clean provenance and zero orphan edges."
+
+  ResearchOpportunityEvaluator:
+    purpose: Score research opportunities with evidence-backed impact, novelty, feasibility, validation, data, cost, and risk.
+    input_schema: PipelineStateInput
+    output_schema: AgentContributionEnvelope
+    model_tier: strong_reasoning
+    capabilities: [structured_outputs]
+    permitted_tools: []
+    max_loops: 1
+    evaluation_criteria: "Every dimension score must cite concrete evidence."

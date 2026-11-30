@@ -1,0 +1,22 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: research-orchestrator
+spec:
+  template:
+    spec:
+      containers:
+        - image: gcr.io/PROJECT_ID/research-orchestrator:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DEFAULT_PROVIDER
+              value: swarms_cloud
+            - name: OBJECT_STORE_BACKEND
+              value: r2
+            - name: GLOBAL_BUDGET_USD
+              value: "5.00"
+          resources:
+            limits:
+              cpu: "1"
+              memory: "512Mi"

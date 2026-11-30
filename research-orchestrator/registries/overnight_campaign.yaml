@@ -1,0 +1,51 @@
+tracks:
+  track_1:
+    title: "Track 1: Systems, Security & AI Reliability"
+    domains: [defensive_cybersecurity, ai_safety]
+    questions:
+      - domain: defensive_cybersecurity
+        title: "Code Behavioral Compression"
+        question: "How can behavioral execution traces and semantic call-graphs of large codebases be compressed without losing vulnerability-relevant dataflow invariants?"
+      - domain: defensive_cybersecurity
+        title: "Dependency Vulnerability Correlation"
+        question: "How can NVD, OSV, and GitHub Advisories be fused into a transitive reachability graph to reduce false-positive legacy dependency alerts?"
+      - domain: ai_safety
+        title: "Prompt Injection & Tool-Call Defense"
+        question: "What multi-agent capability-isolation and untrusted-data framing architectures minimize unauthorized tool-call rates on AgentDojo benchmarks?"
+      - domain: ai_safety
+        title: "Hallucination & Over-Helpfulness Auditing"
+        question: "How can automated behavioral safety auditing detect over-helpfulness and ungrounded claims before final user response emission?"
+
+  track_2:
+    title: "Track 2: Physical, Materials & Quantum Discovery"
+    domains: [materials_science, quantum_numerical]
+    questions:
+      - domain: materials_science
+        title: "Crystal Synthesizability Prediction"
+        question: "Does incorporating precursor availability and competing-phase thermodynamics improve out-of-distribution inorganic crystal synthesizability prediction?"
+      - domain: materials_science
+        title: "Rare-Earth-Free Permanent Magnets"
+        question: "Which earth-abundant transition-metal interstitial crystal families balance high magnetocrystalline anisotropy with practical synthesis pathways?"
+      - domain: materials_science
+        title: "Solid-State Battery Electrolytes"
+        question: "How can multi-fidelity DFT and atomistic screening jointly optimize ionic conductivity, electrochemical window, and grain-boundary manufacturability?"
+      - domain: quantum_numerical
+        title: "Quantum vs Classical Fragment Decomposition"
+        question: "For strongly correlated molecular clusters, at what active-space size and entanglement entropy do fragment-based quantum methods outperform classical tensor networks?"
+
+  track_3:
+    title: "Track 3: Computational Biology & Distributed Research Infra"
+    domains: [computational_biology, distributed_infra]
+    questions:
+      - domain: computational_biology
+        title: "Multiscale PK-Sim Therapeutic Safety"
+        question: "How can PBPK models (PK-Sim/OSP) be coupled with Tox21/CompTox assay priors to quantify cardiac and hepatic therapeutic safety uncertainty?"
+      - domain: computational_biology
+        title: "Simulated Nonpathogenic Genetic Circuits"
+        question: "What SBML/Tellurium sensitivity-analysis bounds guarantee robust nonpathogenic genetic circuit behavior under parameter uncertainty?"
+      - domain: distributed_infra
+        title: "Low-Cost Multi-Agent Model Routing"
+        question: "How can dynamic tier routing across cheap/fast discovery models and strong reasoning verifiers maximize verified scientific claims per dollar?"
+      - domain: distributed_infra
+        title: "Egress-Free Research Storage & Provenance"
+        question: "How can content-addressed Cloudflare R2 + PostgreSQL/Supabase + Hugging Face Datasets enforce reproducible provenance with minimal local storage?"
