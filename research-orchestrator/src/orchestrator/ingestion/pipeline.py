@@ -42,6 +42,66 @@ def _repair_json_text(raw: str) -> str:
         return cleaned[first : last + 1]
     return cleaned
 
+_STRENGTH_WORDS = {"very low": 0.1, "low": 0.25, "weak": 0.25, "moderate": 0.5, "medium": 0.5,
+                   "high": 0.8, "strong": 0.8, "very high": 0.95}
+_VALID_EPISTEMIC = {"model_hypothesis", "prediction", "unverified_claim"}
+
+
+def _normalize_payload(obj: Any) -> Any:
+    """Leniently coerce common LLM schema deviations. LLM output is never promoted to
+    'verified_observation': unknown or self-declared 'verified' statuses become 'unverified_claim'."""
+    if isinstance(obj, list):
+        return [_normalize_payload(x) for x in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out: dict[str, Any] = {}
+    for k, v in obj.items():
+        if k == "strength" and isinstance(v, str):
+            try:
+                v = float(v)
+            except ValueError:
+                v = _STRENGTH_WORDS.get(v.strip().lower(), 0.5)
+        elif k == "epistemic_status" and isinstance(v, str):
+            v = v if v in _VALID_EPISTEMIC else "unverified_claim"
+        elif k in ("experimental_groups", "independent_variables", "dependent_variables",
+                   "control_variables", "baselines", "evaluation_metrics") and isinstance(v, list):
+            v = [x if isinstance(x, str) else json.dumps(x, sort_keys=True) for x in v]
+        else:
+            v = _normalize_payload(v)
+        out[k] = v
+    return out
+
+
+def _validate_with_coercion(text: str) -> "AgentContributionEnvelope":
+    """Normalize, then repeatedly stringify values at paths pydantic says must be strings."""
+    data = _normalize_payload(json.loads(text))
+    for _ in range(6):
+        try:
+            return AgentContributionEnvelope.model_validate(data)
+        except ValidationError as exc:
+            fixed = False
+            for err in exc.errors():
+                if err["type"] not in ("string_type", "float_parsing", "dict_type"):
+                    continue
+                node = data
+                path = list(err["loc"])
+                try:
+                    for key in path[:-1]:
+                        node = node[key]
+                    val = node[path[-1]]
+                    if err["type"] == "string_type":
+                        node[path[-1]] = json.dumps(val, sort_keys=True)
+                    elif err["type"] == "float_parsing":
+                        node[path[-1]] = _STRENGTH_WORDS.get(str(val).strip().lower(), 0.5)
+                    else:  # dict_type: wrap free text/list so the claim is kept, not dropped
+                        node[path[-1]] = {"raw": val}
+                    fixed = True
+                except (KeyError, IndexError, TypeError):
+                    pass
+            if not fixed:
+                raise
+    return AgentContributionEnvelope.model_validate(data)
+
 
 class IngestionPipeline:
     """Validates and persists structured agent outputs without giving agents raw DB credentials."""
@@ -98,9 +158,9 @@ class IngestionPipeline:
         except ValidationError:
             repaired_text = _repair_json_text(raw_output)
             try:
-                envelope = AgentContributionEnvelope.model_validate_json(repaired_text)
+                envelope = _validate_with_coercion(repaired_text)
                 repaired = True
-            except ValidationError as exc:
+            except (ValidationError, ValueError) as exc:
                 quar = QuarantineRecord(
                     swarm_run_id=swarm_run_id,
                     agent_name=agent_name,
