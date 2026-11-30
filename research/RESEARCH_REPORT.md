@@ -46,6 +46,44 @@ near-degeneracy effects. A boundary-corrected or periodic-fragment estimator cou
 (c) This is a 1D, gapped-to-critical toy model. It says nothing yet about molecules, where the real
 question (active-space size vs. entanglement) lives.
 
+### 1.1b Corrected estimator (EXP-B4b, MEASURED)
+`experiments/fragments_corrected.py` → `fragments_corrected_results.json`. Added a periodic **ring** estimator
+`e_B(k) = E_ring(k)/k` and an XX chain (gapless for every setting). A = the open-block estimator from 1.1.
+Absolute error at block size k=14 (error at k=8 in brackets); fit = which decay law fits k=6..14 better.
+
+| model, h | ring half-cut entropy (N=14) | A: open difference | B: ring |
+|---|---|---|---|
+| TFIM 0.3 | 0.694 | 1.0e-7 (1.4e-4), exp | 5.1e-10 (1.7e-6), exp |
+| TFIM 0.6 | 0.706 | 3.3e-4 (6.7e-3), exp | 7.1e-6 (3.7e-4), exp |
+| TFIM 0.8 | 0.742 | 3.5e-3 (1.2e-2), exp | 3.1e-4 (2.8e-3), exp |
+| **TFIM 1.0 (critical)** | 0.728 | 6.7e-4 (2.1e-3), **power k^-2.01** | 2.7e-3 (8.2e-3), **power k^-2.01** |
+| TFIM 1.5 | 0.308 | 1.5e-8 (4.9e-6), exp | 4.4e-5 (1.2e-3), exp |
+| TFIM 2.0 | 0.178 | 7.0e-12 (7.0e-8), exp | 1.2e-6 (1.8e-4), exp |
+| XX (gapless) | 1.226 | 1.1e-1 (1.9e-1), power k^-0.97 | 1.1e-2 (3.3e-2), ratio 3.0 vs 3.06 expected for k^-2 |
+
+**Findings.**
+1. **The conclusion depends on the estimator.** With the ring estimator the error **does peak at the critical point**
+   among the TFIM settings (2.7e-3 at h=1, versus 7e-6 at h=0.6 and 4e-5 at h=1.5). With the open-difference
+   estimator it peaked on the ordered side. So the hypothesis "error peaks at criticality" holds for the
+   boundary-free estimator and not for the one with boundary and near-degeneracy contamination. My earlier
+   "falsified" verdict was right for estimator A and should not be generalised.
+2. **At criticality the decay is a power law, k^-2.01, for both estimators.** This matches the conformal
+   finite-size expectation of a 1/k² correction (RECALLED, not derived here). Away from it, decay is
+   exponential, with a rate that matches how gapped the phase is (rate 1.4/site at h=0.3 versus 0.2–0.4/site near h=0.8–1).
+3. **The gapless XX chain has the largest errors and the slowest decay** (A: about 1/k; B: consistent with k^-2 but
+   an order of magnitude larger than critical TFIM at the same k) and the largest entropy (1.23).
+4. **Neither estimator is uniformly best.** Ring is 10–50× better on the ordered side (h ≤ 0.8), but worse at and
+   above criticality (4× worse at h=1, 10^3–10^5× worse at h=1.5–2.0). Open-difference is better in the paramagnetic
+   phase. A practical rule from these data: choose the estimator by phase, or report both.
+5. **Entropy is a weak predictor on its own.** At h=0.6 the entropy (0.706) is as high as at h=1 (0.728), but the
+   ring error differs by about 400×. Correlation length and gaplessness predict error better than the
+   entropy number here.
+
+**Caveats.** XX ring fits are unreliable: for rings whose size is not a multiple of 4 the fermion boundary
+conditions change and the ground state differs, so error can oscillate with k. The entropy for h<1 includes the
+ln 2 cat-state artefact. 1D spin chains with k ≤ 14 only: nothing here applies to molecules or to quantum
+hardware without a molecular test case.
+
 ### 1.2 Robustness of a repressilator to parameter uncertainty
 `experiments/repressilator_robustness.py` → `repressilator_robustness_results.json`. Elowitz–Leibler
 style 6-ODE model, nominal (α=216, α0=0.216, β=0.2, n=2) oscillates. 400 log-uniform draws per row.
@@ -192,9 +230,9 @@ description, measured total and bulk conductivity, temperature, and cell geometr
 models cannot be validated against manufacturable cells.
 
 ### OPP-B4: When do fragment methods fail? (partly MEASURED)
-See section 1.1. **Next experiment (EXP-B4b).** Repeat with periodic-boundary fragments and a
-boundary-corrected estimator, and add the XXZ chain, where criticality is gapless over a range. A claim about
-molecules requires a molecular test case; do not extrapolate from the Ising chain.
+See section 1.1. **Done: EXP-B4b (section 1.1b).** The outcome is estimator-dependent. **Next (EXP-B4c):** a molecular test case,
+such as hydrogen chains or small iron-sulfur-like clusters, comparing fragment errors against active-space
+entanglement. Do not extrapolate from spin chains.
 
 ### Quantum vs classical (position)
 The measured result gives no evidence that quantum methods are needed for fragment-type problems in 1D.
@@ -236,17 +274,18 @@ being cited as evidence later.
 | EXP-A2 | H-A2 | Token model vs graph-slice model on PrimeVul, random vs time-split | Pairwise accuracy; gap size with bootstrap CI | Gap difference inside CI | Medium |
 | EXP-A3 | H-A3 | Gridworlds with reward shortcuts A, B; train detector on A, test on B | AUROC on B | AUROC under 0.6 | Low |
 | EXP-B1 | H-B1 | Gradient-boosted model, composition features vs plus-hull features, grouped split by chemical family | OOD AUROC / precision at k | No gain beyond CI | Medium |
-| EXP-B4b | Fragment error | Periodic fragments plus boundary correction, XXZ chain | Error vs k and vs entropy | Error no longer related to correlation length | Low (small ED) |
+| EXP-B4b | Fragment error | Periodic fragments plus boundary correction, TFIM and XX (**done, 1.1b**) | Error vs k and vs entropy | Error no longer related to correlation length | Low |
+| EXP-B4c | Fragment error on molecules | Hydrogen chains and small clusters, fragment vs reference energy against entanglement | Error vs active-space entropy | No relation | Medium |
 | EXP-C1 | H-C1 | Hierarchical Bayesian PBPK with and without in vitro priors, held-out compounds | Interval coverage and width | Coverage under about 85% | Medium |
 | EXP-C2b | Generalisation | Toggle switch and another oscillator, Sobol indices | Rank of first-order index of n | n no longer dominant | Low |
 
-Already run: the fragment experiment (1.1) and the repressilator experiment (1.2).
+Already run: the fragment experiments (1.1, 1.1b) and the repressilator experiment (1.2).
 
 ---
 
 ## 8. Contradictions and limits of this work
 
-- My fragment hypothesis was wrong for the estimator I tested. It is reported as such.
+- My fragment hypothesis was wrong for the first estimator and right for the corrected one. Both are reported, and the verdict depends on the estimator.
 - The two Tox21/CompTox counts disagree, and I could not reconcile them from the pages read.
 - Data licences differ within one source (OSV) and across sources (OQMD vs GNoME). Commercial use of
   GNoME-derived data is not permitted under the stated licence.
@@ -257,6 +296,6 @@ Already run: the fragment experiment (1.1) and the repressilator experiment (1.2
 ## 9. Recommended order of work
 
 1. **EXP-A1** (cheap, answers a practical question, falsifiable).
-2. **EXP-B4b** and **EXP-C2b** (small compute, extend measured results).
+2. **EXP-B4c** and **EXP-C2b** (small compute, extend measured results).
 3. Collect the missing datasets: OPP-B3 interface specification, OPP-C1 paired in vitro–in vivo table.
 4. Only then spend compute on EXP-A2, EXP-B1, EXP-C1.

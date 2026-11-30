@@ -3,7 +3,8 @@
 {"id": "EXP-A3", "tests": "H-A3", "status": "NOT RUN", "cost": "low"}
 {"id": "EXP-B1", "tests": "H-B1", "status": "NOT RUN", "cost": "medium"}
 {"id": "EXP-B4a", "tests": "H-B4", "status": "MEASURED", "script": "research/experiments/tfim_fragments.py", "results": "research/experiments/tfim_fragments_results.json", "summary": "Error vs block size k=2..14 for 8 field values; peaks at h~0.6-0.8; entropy <ln2 artefact for h<1 (cat state)."}
-{"id": "EXP-B4b", "tests": "H-B4", "status": "NOT RUN", "design": "Periodic fragments plus boundary correction; add XXZ chain"}
+{"id": "EXP-B4b", "tests": "H-B4", "status": "MEASURED", "script": "research/experiments/fragments_corrected.py", "results": "research/experiments/fragments_corrected_results.json", "summary": "Ring estimator vs open-difference on TFIM (h=0.3..2.0) and XX chain, k=3..14. Ring better by 10-50x at h<=0.8, worse at/above criticality; critical decay k^-2.01; XX largest errors. Conclusion is estimator-dependent."}
 {"id": "EXP-C1", "tests": "H-C1", "status": "NOT RUN", "cost": "medium"}
 {"id": "EXP-C2a", "tests": "H-C2", "status": "MEASURED", "script": "research/experiments/repressilator_robustness.py", "results": "research/experiments/repressilator_robustness_results.json", "summary": "Fraction oscillating 0.797/0.662/0.420 at x1.5/x2/x4 uncertainty; Spearman with n 0.69/0.80/0.73."}
 {"id": "EXP-C2b", "tests": "H-C2", "status": "NOT RUN", "design": "Toggle switch and another oscillator with Sobol indices"}
+{"id": "EXP-B4c", "tests": "H-B4", "status": "NOT RUN", "design": "Hydrogen chains and small clusters: fragment error vs active-space entropy", "cost": "medium"}
