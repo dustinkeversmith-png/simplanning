@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from orchestrator.config import OrchestratorSettings
 from orchestrator.core.budget_manager import BudgetManager
@@ -24,12 +25,20 @@ from orchestrator.schemas import OpportunityScoreBreakdown
 from orchestrator.storage.database import DatabaseManager
 from orchestrator.storage.models import (
     AgentRun,
+    ClaimRecord,
+    DatasetRecord,
+    ExperimentRecord,
+    HypothesisRecord,
+    LimitationRecord,
+    ResearchGapRecord,
     ResearchProject,
     ResearchQuestion,
+    SourceRecord,
     SwarmRun,
     TaskRecord,
 )
 from orchestrator.storage.object_storage import build_object_store
+from orchestrator.tools.retrieval import gather_domain_evidence
 
 
 STAGE_JSON_CONTRACTS: dict[str, str] = {
@@ -64,6 +73,62 @@ def build_agent_system_prompt(
         f"Return ONLY valid raw JSON (no markdown fences, no prose) matching AgentContributionEnvelope with "
         f'"agent_name": "{agent_name}", "stage": "{stage}". {contract}'
     )
+
+
+def build_stage_task_prompt(
+    session: Session,
+    project_id: str,
+    question_id: str,
+    question_text: str,
+    stage: str,
+    retrieved_block: str = "",
+) -> str:
+    """Inject persisted findings from prior stages into the downstream stage task."""
+    sections: list[str] = [f"Research Question: {question_text}"]
+
+    if stage == "discovery" and retrieved_block:
+        sections.append(f"Live Retrieved Scientific Evidence:\n{retrieved_block}")
+        return "\n\n".join(sections)
+
+    sources = session.scalars(select(SourceRecord).where(SourceRecord.project_id == project_id).limit(8)).all()
+    datasets = session.scalars(select(DatasetRecord).where(DatasetRecord.project_id == project_id).limit(8)).all()
+    gaps = session.scalars(select(ResearchGapRecord).where(ResearchGapRecord.question_id == question_id).limit(8)).all()
+    hyps = session.scalars(select(HypothesisRecord).where(HypothesisRecord.question_id == question_id).limit(8)).all()
+    exps = session.scalars(select(ExperimentRecord).where(ExperimentRecord.question_id == question_id).limit(8)).all()
+    lims = session.scalars(select(LimitationRecord).where(LimitationRecord.project_id == project_id).limit(8)).all()
+    claims = session.scalars(select(ClaimRecord).where(ClaimRecord.question_id == question_id).limit(8)).all()
+
+    if stage in ("optimal_dataset", "hypothesis", "verification", "opportunity_scoring") and sources:
+        sections.append("Persisted Sources:\n" + "\n".join(f"- {s.title} ({s.url})" for s in sources))
+    if stage in ("optimal_dataset", "hypothesis", "experiment_design", "opportunity_scoring") and datasets:
+        sections.append(
+            "Persisted Datasets:\n"
+            + "\n".join(f"- {d.name} | license={d.license} | limits={d.limitations}" for d in datasets)
+        )
+    if stage in ("hypothesis", "opportunity_scoring") and gaps:
+        sections.append(
+            "Identified Research Gaps:\n"
+            + "\n".join(f"- {g.title} (EIG={g.expected_information_gain}): {g.description}" for g in gaps)
+        )
+    if stage in ("verification", "experiment_design", "opportunity_scoring") and hyps:
+        sections.append(
+            "Generated Hypotheses:\n"
+            + "\n".join(
+                f"- {h.title} [{h.verification_status}]: {h.statement} | Prediction: {h.falsifiable_prediction}"
+                for h in hyps
+            )
+        )
+    if stage == "verification" and claims:
+        sections.append("Claims to Verify:\n" + "\n".join(f"- {c.statement}" for c in claims))
+    if stage in ("experiment_design", "opportunity_scoring") and lims:
+        sections.append("Known Limitations:\n" + "\n".join(f"- {l.description}" for l in lims))
+    if stage == "opportunity_scoring" and exps:
+        sections.append(
+            "Proposed Experiments:\n"
+            + "\n".join(f"- {e.title} (est_cost=${e.estimated_cost_usd}, storage={e.estimated_storage_mb}MB)" for e in exps)
+        )
+
+    return "\n\n".join(sections)
 
 
 def build_provider(settings: OrchestratorSettings, provider_name: str | None = None) -> ResearchProvider:
@@ -101,12 +166,14 @@ class ResearchPipelineRunner:
             global_budget_usd=settings.global_budget_usd,
             emergency_stop=settings.emergency_stop,
         )
+        self.provider = provider or build_provider(settings)
+        est_cost = 0.0 if self.provider.name == "mock" else settings.estimated_cost_per_live_task_usd
         self.scheduler = OrchestratorScheduler(
             db=db,
             budget_manager=self.budget_manager,
             max_concurrency=settings.max_concurrency,
+            estimated_task_cost_usd=est_cost,
         )
-        self.provider = provider or build_provider(settings)
 
     def submit_question(
         self,
@@ -223,6 +290,25 @@ class ResearchPipelineRunner:
                 assert q_row is not None
                 question_text = q_row.question_text
                 domain = q_row.domain
+
+            retrieved_block = ""
+            if task.stage == "discovery":
+                retrieval = await gather_domain_evidence(
+                    domain=domain,
+                    question_text=question_text,
+                    enabled=self.settings.enable_live_retrieval,
+                )
+                retrieved_block = retrieval.get("prompt_block", "")
+
+            with self.db.session() as session:
+                stage_task_prompt = build_stage_task_prompt(
+                    session=session,
+                    project_id=task.project_id,
+                    question_id=task.question_id or "",
+                    question_text=question_text,
+                    stage=task.stage,
+                    retrieved_block=retrieved_block,
+                )
                 sw_run = SwarmRun(
                     project_id=task.project_id,
                     question_id=task.question_id,
@@ -269,7 +355,7 @@ class ResearchPipelineRunner:
             req = ProviderRequest(
                 swarm_name=swarm_key,
                 swarm_type=swarm_cfg["swarm_type"],
-                task=question_text,
+                task=stage_task_prompt,
                 stage=task.stage,
                 domain=domain,
                 agents=agent_specs,
@@ -311,6 +397,12 @@ class ResearchPipelineRunner:
                             output_artifact_id=ing.get("artifact_id", ""),
                         )
                     )
+                    eff_cost = self.budget_manager.resolve_effective_cost(
+                        provider_name=self.provider.name,
+                        reported_cost_usd=res.cost_usd,
+                        prompt_tokens=res.prompt_tokens,
+                        completion_tokens=res.completion_tokens,
+                    )
                     self.budget_manager.record_usage(
                         session=session,
                         project_id=task.project_id,
@@ -319,7 +411,7 @@ class ResearchPipelineRunner:
                         model_name=res.model_name,
                         prompt_tokens=res.prompt_tokens,
                         completion_tokens=res.completion_tokens,
-                        cost_usd=res.cost_usd,
+                        cost_usd=eff_cost,
                     )
 
                     if task.stage == "discovery" and ing.get("envelope", {}).get("formal_problem_definition"):

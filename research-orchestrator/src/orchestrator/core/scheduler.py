@@ -23,11 +23,13 @@ class OrchestratorScheduler:
         db: DatabaseManager,
         budget_manager: BudgetManager,
         max_concurrency: int = 4,
+        estimated_task_cost_usd: float = 0.0,
     ) -> None:
         self.db = db
         self.budget_manager = budget_manager
         self.task_graph = TaskGraph()
         self.max_concurrency = max_concurrency
+        self.estimated_task_cost_usd = estimated_task_cost_usd
         self._semaphore = asyncio.Semaphore(max_concurrency)
         self.paused = False
         self.cancelled = False
@@ -70,11 +72,12 @@ class OrchestratorScheduler:
 
             async def _run_one(task_id: str) -> bool:
                 async with self._semaphore:
+                    reserved = 0.0
                     with self.db.session() as sess:
                         task = sess.get(TaskRecord, task_id)
                         if task is None or task.status == "completed":
                             return True
-                        self.budget_manager.check_can_spend(sess, task.project_id, 0.0)
+                        reserved = self.budget_manager.reserve(sess, task.project_id, self.estimated_task_cost_usd)
                         task.status = "running"
                         task.attempts += 1
                         sess.flush()
@@ -112,6 +115,8 @@ class OrchestratorScheduler:
                                 else:
                                     task.status = "pending"
                         return False
+                    finally:
+                        self.budget_manager.release(reserved)
 
             results = await asyncio.gather(*(_run_one(tid) for tid in ready_ids))
             completed_count += sum(1 for ok in results if ok)

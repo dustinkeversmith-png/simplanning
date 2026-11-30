@@ -16,6 +16,7 @@ class BudgetManager:
     def __init__(self, global_budget_usd: float, emergency_stop: bool = False) -> None:
         self.global_budget_usd = global_budget_usd
         self.emergency_stop = emergency_stop
+        self._reserved_usd: float = 0.0
 
     def trigger_emergency_stop(self) -> None:
         self.emergency_stop = True
@@ -46,18 +47,45 @@ class BudgetManager:
     def check_can_spend(self, session: Session, project_id: str, estimated_cost_usd: float = 0.0) -> None:
         if self.emergency_stop:
             raise BudgetExceededError("Emergency stop is active; execution halted.")
-        global_spend = self.get_global_spend(session)
+        global_spend = self.get_global_spend(session) + self._reserved_usd
         if global_spend + estimated_cost_usd > self.global_budget_usd:
             raise BudgetExceededError(
                 f"Global budget exceeded: {global_spend:.4f} + {estimated_cost_usd:.4f} > {self.global_budget_usd:.4f}"
             )
         proj = session.get(ResearchProject, project_id)
         if proj is not None:
-            proj_spend = self.get_project_spend(session, project_id)
+            proj_spend = self.get_project_spend(session, project_id) + self._reserved_usd
             if proj_spend + estimated_cost_usd > proj.budget_limit_usd:
                 raise BudgetExceededError(
                     f"Project {project_id} budget exceeded: {proj_spend:.4f} + {estimated_cost_usd:.4f} > {proj.budget_limit_usd:.4f}"
                 )
+
+    def reserve(self, session: Session, project_id: str, estimated_cost_usd: float) -> float:
+        """Reserve estimated cost for an in-flight task to prevent concurrent overspend."""
+        self.check_can_spend(session, project_id, estimated_cost_usd)
+        self._reserved_usd += max(0.0, estimated_cost_usd)
+        return estimated_cost_usd
+
+    def release(self, reserved_usd: float) -> None:
+        self._reserved_usd = max(0.0, self._reserved_usd - max(0.0, reserved_usd))
+
+    @staticmethod
+    def resolve_effective_cost(
+        provider_name: str,
+        reported_cost_usd: float,
+        prompt_tokens: int,
+        completion_tokens: int,
+        fallback_per_1m_usd: float = 5.0,
+        min_unknown_live_usd: float = 0.05,
+    ) -> float:
+        """Never treat missing live-provider cost metadata as $0.00."""
+        if provider_name == "mock":
+            return 0.0
+        if reported_cost_usd > 0.0:
+            return float(reported_cost_usd)
+        total_tokens = max(0, prompt_tokens) + max(0, completion_tokens)
+        token_est = (total_tokens / 1_000_000.0) * fallback_per_1m_usd
+        return round(max(min_unknown_live_usd, token_est), 6)
 
     def record_usage(
         self,

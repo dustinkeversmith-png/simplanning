@@ -39,6 +39,8 @@ class OrchestratorSettings(BaseSettings):
     max_retries: int = 3
     global_budget_usd: float = 5.00
     default_project_budget_usd: float = 1.50
+    estimated_cost_per_live_task_usd: float = 0.10
+    enable_live_retrieval: bool = True
     emergency_stop: bool = False
 
     @property
