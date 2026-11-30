@@ -6,6 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 import asyncio
+import dataclasses
 import json
 
 import httpx
@@ -140,6 +141,40 @@ class SwarmsCloudProvider(ResearchProvider):
             return resp.json()
 
     async def submit_task(self, request: ProviderRequest) -> ProviderResponse:
+        """Split multi-agent sequential swarms into one request per agent: the gateway cuts any
+        request at ~30s, so agents' run times must not add up inside a single call."""
+        if request.swarm_type != "SequentialWorkflow" or len(request.agents) < 2:
+            return await self._submit_one(request)
+        results: list[AgentResult] = []
+        total_tokens, total_cost, run_ids = 0, 0.0, []
+        previous = ""
+        for ag in request.agents:
+            task = request.task
+            if previous:
+                task += "\n\nOutput of the previous agent (build on it, do not repeat it):\n" + previous[:3500]
+            sub = dataclasses.replace(request, task=task, agents=[ag])
+            try:
+                resp = await self._submit_one(sub)
+            except SwarmsRunError:
+                if results:  # keep what earlier agents produced
+                    break
+                raise
+            results.extend(resp.agent_results)
+            total_tokens += resp.total_tokens
+            total_cost += resp.cost_usd
+            run_ids.append(resp.provider_run_id)
+            previous = resp.agent_results[0].raw_output if resp.agent_results else ""
+        return ProviderResponse(
+            provider=self.name,
+            provider_run_id=",".join(run_ids),
+            status="completed",
+            agent_results=results,
+            total_tokens=total_tokens,
+            cost_usd=round(total_cost, 6),
+            raw_metadata={"split_sequential": True, "job_ids": run_ids},
+        )
+
+    async def _submit_one(self, request: ProviderRequest) -> ProviderResponse:
         if not self.api_key:
             raise ValueError("SWARMS_API_KEY is required for SwarmsCloudProvider")
 

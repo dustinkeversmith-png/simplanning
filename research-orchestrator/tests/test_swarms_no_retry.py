@@ -104,3 +104,20 @@ def test_concurrent_chunk_with_output_list_is_parsed():
     finally:
         restore()
     assert [r.raw_output for r in resp.agent_results][:2] == ['{"x": 1}', '{"y": 2}']
+
+
+def test_sequential_swarm_is_split_into_one_request_per_agent():
+    calls = []
+
+    def good(request):
+        calls.append(json.loads(request.content)["agents"][0]["agent_name"])
+        return httpx.Response(200, text=_sse('{"ok": true}', 5))
+
+    p, restore = _provider(good, timeout=5)
+    req = _req()
+    req.agents.append(AgentSpec(agent_name="b", system_prompt="p", model_name="m", max_loops=1, role_tier="cheap"))
+    try:
+        resp = asyncio.run(p.submit_task(req))
+    finally:
+        restore()
+    assert calls == ["a", "b"] and len(resp.agent_results) == 2

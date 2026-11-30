@@ -13,8 +13,8 @@ tiers:
 
   medium:
     preferred_models:
+      - claude-haiku-5-5   # fastest: structured JSON must finish inside the ~30s gateway window
       - claude-sonnet-4-6
-      - claude-sonnet-5-5
     require_structured_outputs: true
     max_cost_per_1m_input_usd: 4.00
 
