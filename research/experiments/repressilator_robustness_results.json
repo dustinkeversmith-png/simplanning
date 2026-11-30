@@ -1,0 +1,41 @@
+{
+ "nominal_oscillates": true,
+ "by_factor": [
+  {
+   "factor": 1.5,
+   "draws": 400,
+   "frac_oscillating": 0.7975,
+   "binomial_se": 0.02009314248692822,
+   "spearman_with_oscillation": {
+    "alpha": 0.015920313778000975,
+    "alpha0": -0.019152864798914877,
+    "beta": 0.07954769303965631,
+    "n": 0.6926009941559781
+   }
+  },
+  {
+   "factor": 2.0,
+   "draws": 400,
+   "frac_oscillating": 0.6625,
+   "binomial_se": 0.023642850399222173,
+   "spearman_with_oscillation": {
+    "alpha": 0.010599689975456768,
+    "alpha0": -0.062338997415051355,
+    "beta": 0.0507090999905761,
+    "n": 0.8041799347038225
+   }
+  },
+  {
+   "factor": 4.0,
+   "draws": 400,
+   "frac_oscillating": 0.42,
+   "binomial_se": 0.024677925358506134,
+   "spearman_with_oscillation": {
+    "alpha": -0.002982924548614064,
+    "alpha0": 0.04110294561840262,
+    "beta": 0.29570432915010897,
+    "n": 0.7275234783602111
+   }
+  }
+ ]
+}
