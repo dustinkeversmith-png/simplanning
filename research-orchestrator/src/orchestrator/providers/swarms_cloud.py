@@ -117,8 +117,9 @@ class SwarmsCloudProvider(ResearchProvider):
                 data = await asyncio.wait_for(_call(), timeout=self.timeout)
                 break
             except httpx.HTTPStatusError as exc:
-                if exc.response.status_code == 429 and attempt < 2:
-                    await asyncio.sleep(min(float(exc.response.headers.get("retry-after", 5)), 30))
+                # 429 and 503 are rejected before processing, so retrying cannot double-bill.
+                if exc.response.status_code in (429, 503) and attempt < 2:
+                    await asyncio.sleep(min(float(exc.response.headers.get("retry-after", 10 * (attempt + 1))), 30))
                     continue
                 raise
         assert data is not None
