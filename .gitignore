@@ -1,0 +1,32 @@
+# Secrets & local configs
+.env
+mcp_chrome_cdp/.env
+*.key
+*.pem
+
+# Virtual environments & toolchains
+.venv/
+**/.venv/
+sim_env/
+tools/
+
+# Simulation outputs, large datasets & binaries
+*.zip
+*.tar.gz
+*.7z
+*.exe
+*.msi
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.pkml
+*.db
+*.sqlite
+
+# Python & IDE caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.vscode/
+.pytest_cache/
