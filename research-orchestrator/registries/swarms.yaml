@@ -36,7 +36,7 @@ swarms:
     max_loops: 1
 
   evidence_verification:
-    swarm_type: CouncilAsAJudge
+    swarm_type: SequentialWorkflow  # CouncilAsAJudge hardcodes OpenAI judge models (unavailable)
     description: Independent multi-agent verification of claims and evidence.
     agents: [LiteratureVerifier, CriticalReviewer]
     max_loops: 1
@@ -48,7 +48,7 @@ swarms:
     max_loops: 1
 
   research_opportunity_prioritization:
-    swarm_type: CouncilAsAJudge
+    swarm_type: SequentialWorkflow  # CouncilAsAJudge hardcodes OpenAI judge models (unavailable)
     description: Score and rank research opportunities using the weighted information-gain formula.
     agents: [ResearchOpportunityEvaluator, ComputationalFeasibilityAnalyst]
     max_loops: 1

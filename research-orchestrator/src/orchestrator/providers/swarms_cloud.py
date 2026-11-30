@@ -6,6 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 import asyncio
+import json
 
 import httpx
 
@@ -18,6 +19,13 @@ from orchestrator.providers.base import (
     with_exponential_backoff,
 )
 
+
+
+_COMPACT_SUFFIX = (
+    "\n\nOUTPUT LIMIT: respond with ONE compact JSON object, no markdown fences, no commentary. "
+    "Prefer a few high-quality items (at most 3 per list) and terse strings so the whole reply fits "
+    "in well under 1000 tokens."
+)
 
 
 class SwarmsRunError(RuntimeError):
@@ -38,13 +46,66 @@ def _is_upstream_error(text: str) -> bool:
     )
 
 
+
+async def _collect_stream(resp: httpx.Response) -> dict[str, Any]:
+    """Fold a Swarms SSE stream into the same dict shape as the non-streamed response."""
+    event = ""
+    job_id = None
+    status = "success"
+    texts: dict[str, list[str]] = {}
+    order: list[str] = []
+    usage: dict[str, Any] = {}
+    error: str | None = None
+    async for line in resp.aiter_lines():
+        if line.startswith("event:"):
+            event = line[6:].strip()
+            continue
+        if not line.startswith("data:"):
+            continue
+        try:
+            data = json.loads(line[5:].strip())
+        except ValueError:
+            continue
+        if event == "metadata":
+            job_id = data.get("job_id")
+        elif event == "chunk" and isinstance(data.get("output"), list):
+            # ConcurrentWorkflow sends the finished outputs of all agents in one chunk.
+            for item in data["output"]:
+                if isinstance(item, dict):
+                    agent = str(item.get("role", "agent"))
+                    if agent not in texts:
+                        texts[agent] = []
+                        order.append(agent)
+                    texts[agent].append(str(item.get("content", "")))
+        elif event == "chunk":
+            agent = str(data.get("agent", "agent"))
+            if agent not in texts:
+                texts[agent] = []
+                order.append(agent)
+            texts[agent].append(str(data.get("content", "")))
+        elif event == "usage":
+            usage = data
+        elif event == "end":
+            status = str(data.get("status", "success"))
+        elif event == "error":
+            error = str(data.get("message") or data)[:500]
+    if error:
+        raise SwarmsRunError(f"Swarm stream error: {error}", cost_usd=float(usage.get("total_cost", 0.0) or 0.0))
+    return {
+        "job_id": job_id,
+        "status": status,
+        "output": [{"role": a, "content": "".join(texts[a])} for a in order],
+        "usage": usage,
+    }
+
 class SwarmsCloudProvider(ResearchProvider):
     name = "swarms_cloud"
 
-    def __init__(self, api_key: str, base_url: str = "https://api.swarms.world", timeout: float = 300.0) -> None:
+    def __init__(self, api_key: str, base_url: str = "https://api.swarms.world", timeout: float = 600.0) -> None:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.latency_token_budget = 1800  # tokens per swarm that finish in <~25s on Haiku
 
     @property
     def capabilities(self) -> ProviderCapabilities:
@@ -82,17 +143,30 @@ class SwarmsCloudProvider(ResearchProvider):
         if not self.api_key:
             raise ValueError("SWARMS_API_KEY is required for SwarmsCloudProvider")
 
+        # Swarms' gateway returns 503 for any request that runs past ~30s (streamed or not), and the
+        # work may still be billed. Bound latency by capping output tokens per agent: Haiku emits
+        # ~75 tok/s, other Claude models are slower, and sequential-style swarms add agents' times.
+        n_agents = max(1, len(request.agents))
+        serial = request.swarm_type != "ConcurrentWorkflow"
+        base_budget = self.latency_token_budget // (n_agents if serial else 1)
+
+        def _max_tokens(model: str) -> int:
+            scale = 1.0 if "haiku" in model else 0.55
+            return max(200, int(base_budget * scale))
+
         payload = {
             "name": request.swarm_name,
             "swarm_type": request.swarm_type,
-            "task": request.task,
+            "task": request.task + _COMPACT_SUFFIX,
             "max_loops": request.max_loops,
+            "stream": True,  # keeps the connection alive; non-streamed calls >~30s return 503
             "agents": [
                 {
                     "agent_name": ag.agent_name,
                     "system_prompt": ag.system_prompt,
                     "model_name": ag.model_name,
                     "max_loops": ag.max_loops,
+                    "max_tokens": _max_tokens(ag.model_name),
                 }
                 for ag in request.agents
             ],
@@ -100,13 +174,16 @@ class SwarmsCloudProvider(ResearchProvider):
 
         async def _call() -> dict[str, Any]:
             async with httpx.AsyncClient(timeout=self.timeout) as client:
-                resp = await client.post(
+                async with client.stream(
+                    "POST",
                     f"{self.base_url}/v1/swarm/completions",
                     headers=self._headers(),
                     json=payload,
-                )
-                resp.raise_for_status()
-                return resp.json()
+                ) as resp:
+                    if resp.status_code >= 400:
+                        await resp.aread()
+                        resp.raise_for_status()
+                    return await _collect_stream(resp)
 
         # Paid POST: never retry on timeout or 5xx. The server may still be processing (and
         # billing) the abandoned request, so a retry can double-charge for discarded output.
@@ -117,9 +194,10 @@ class SwarmsCloudProvider(ResearchProvider):
                 data = await asyncio.wait_for(_call(), timeout=self.timeout)
                 break
             except httpx.HTTPStatusError as exc:
-                # 429 and 503 are rejected before processing, so retrying cannot double-bill.
-                if exc.response.status_code in (429, 503) and attempt < 2:
-                    await asyncio.sleep(min(float(exc.response.headers.get("retry-after", 10 * (attempt + 1))), 30))
+                # Only 429 (documented rate limit; honor Retry-After). Swarms docs warn that a 5xx
+                # "is not proof of non-execution", so 5xx and timeouts are never retried.
+                if exc.response.status_code == 429 and attempt < 2:
+                    await asyncio.sleep(min(float(exc.response.headers.get("retry-after", 10 * (attempt + 1))), 60))
                     continue
                 raise
         assert data is not None

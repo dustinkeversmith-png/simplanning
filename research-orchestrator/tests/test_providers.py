@@ -26,6 +26,17 @@ def test_mock_provider_returns_valid_envelope() -> None:
     assert "OpenAlex" in resp.agent_results[0].raw_output
 
 
+class _StreamCtx:
+    def __init__(self, sse, url):
+        self.resp = httpx.Response(200, text=sse, request=httpx.Request("POST", url))
+
+    async def __aenter__(self):
+        return self.resp
+
+    async def __aexit__(self, *args):
+        return False
+
+
 def test_swarms_cloud_adapter_request_format(monkeypatch: pytest.MonkeyPatch) -> None:
     captured: dict = {}
 
@@ -39,15 +50,17 @@ def test_swarms_cloud_adapter_request_format(monkeypatch: pytest.MonkeyPatch) ->
         async def __aexit__(self, *args):
             return False
 
-        async def post(self, url, headers=None, json=None):
+        def stream(self, method, url, headers=None, json=None):
             captured["url"] = url
             captured["headers"] = headers
             captured["json"] = json
-            return httpx.Response(
-                200,
-                json={"job_id": "job_123", "output": ["{\"agent_name\":\"A\",\"stage\":\"discovery\"}"], "usage": {"total_tokens": 50, "cost_usd": 0.01}},
-                request=httpx.Request("POST", url),
+            sse = (
+                'event: metadata\ndata: {"job_id": "job_123"}\n\n'
+                'event: chunk\ndata: {"agent": "DatasetDiscovery", "content": "{\\"agent_name\\":\\"A\\",\\"stage\\":\\"discovery\\"}"}\n\n'
+                'event: usage\ndata: {"total_tokens": 50, "total_cost": 0.01}\n\n'
+                'event: end\ndata: {"status": "success"}\n\n'
             )
+            return _StreamCtx(sse, url)
 
     monkeypatch.setattr(httpx, "AsyncClient", DummyClient)
     provider = SwarmsCloudProvider(api_key="test_key")

@@ -72,16 +72,73 @@ def _normalize_payload(obj: Any) -> Any:
     return out
 
 
+def _salvage_truncated_json(text: str) -> Any:
+    """Best-effort repair of JSON cut off by an output-token cap: drop the incomplete tail
+    back to the last clean element boundary and close any open brackets."""
+    for cut in range(len(text), 0, -1):
+        if text[cut - 1] not in ",}]":
+            continue
+        head = text[:cut].rstrip(",")
+        stack: list[str] = []
+        in_str = esc = False
+        for ch in head:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch in "{[":
+                stack.append("}" if ch == "{" else "]")
+            elif ch in "}]" and stack:
+                stack.pop()
+        if in_str:
+            continue
+        try:
+            return json.loads(head + "".join(reversed(stack)))
+        except ValueError:
+            continue
+    raise ValueError("unsalvageable JSON")
+
+
 def _validate_with_coercion(text: str) -> "AgentContributionEnvelope":
     """Normalize, then repeatedly stringify values at paths pydantic says must be strings."""
-    data = _normalize_payload(json.loads(text))
-    for _ in range(6):
+    try:
+        loaded = json.loads(text)
+    except ValueError:
+        loaded = _salvage_truncated_json(text)
+    data = _normalize_payload(loaded)
+    for _ in range(8):
         try:
             return AgentContributionEnvelope.model_validate(data)
         except ValidationError as exc:
             fixed = False
+            # A required field missing inside a list item is typical of a truncated tail: drop the
+            # incomplete item (highest index first) and keep the complete ones.
+            drops = []
             for err in exc.errors():
-                if err["type"] not in ("string_type", "float_parsing", "dict_type"):
+                if err["type"] != "missing":
+                    continue
+                loc = list(err["loc"])
+                for i, key in enumerate(loc):
+                    if isinstance(key, int):
+                        drops.append((tuple(loc[:i]), key))
+                        break
+            for prefix, idx in sorted(set(drops), key=lambda d: -d[1]):
+                node = data
+                try:
+                    for key in prefix:
+                        node = node[key]
+                    del node[idx]
+                    fixed = True
+                except (KeyError, IndexError, TypeError):
+                    pass
+            for err in exc.errors():
+                if err["type"] not in ("string_type", "float_parsing", "dict_type", "float_type", "int_type",
+                                       "int_parsing", "list_type", "bool_type") and err.get("input") is not None:
                     continue
                 node = data
                 path = list(err["loc"])
@@ -89,7 +146,9 @@ def _validate_with_coercion(text: str) -> "AgentContributionEnvelope":
                     for key in path[:-1]:
                         node = node[key]
                     val = node[path[-1]]
-                    if err["type"] == "string_type":
+                    if val is None:
+                        del node[path[-1]]  # null for an optional field: fall back to its default
+                    elif err["type"] == "string_type":
                         node[path[-1]] = json.dumps(val, sort_keys=True)
                     elif err["type"] == "float_parsing":
                         node[path[-1]] = _STRENGTH_WORDS.get(str(val).strip().lower(), 0.5)

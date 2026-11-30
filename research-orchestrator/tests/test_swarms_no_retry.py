@@ -1,10 +1,20 @@
 import asyncio
+import json
 
 import httpx
 import pytest
 
 from orchestrator.providers import swarms_cloud
 from orchestrator.providers.base import AgentSpec, ProviderRequest
+
+
+def _sse(content, tokens):
+    return (
+        'event: metadata\ndata: {"job_id": "j"}\n\n'
+        "event: chunk\ndata: " + json.dumps({"agent": "a", "content": content}) + "\n\n"
+        "event: usage\ndata: " + json.dumps({"total_tokens": tokens, "total_cost": 0.01}) + "\n\n"
+        'event: end\ndata: {"status": "success"}\n\n'
+    )
 
 
 def _req():
@@ -56,11 +66,7 @@ def test_5xx_is_not_retried():
 
 def test_upstream_error_in_200_body_raises():
     def ok_but_error(request):
-        return httpx.Response(200, json={
-            "status": "success", "job_id": "j",
-            "output": [{"role": "a", "content": "Error: Agent 'a': model 'm' failed: litellm.RateLimitError: no credits remaining"}],
-            "usage": {"total_tokens": 0, "total_cost": 0.01},
-        })
+        return httpx.Response(200, text=_sse("Error: Agent 'a': model 'm' failed: litellm.RateLimitError: no credits remaining", 0))
 
     p, restore = _provider(ok_but_error, timeout=5)
     try:
@@ -72,10 +78,7 @@ def test_upstream_error_in_200_body_raises():
 
 def test_normal_output_still_completes():
     def good(request):
-        return httpx.Response(200, json={
-            "status": "success", "job_id": "j", "output": [{"role": "a", "content": "{\"ok\": true}"}],
-            "usage": {"total_tokens": 5, "total_cost": 0.01},
-        })
+        return httpx.Response(200, text=_sse('{"ok": true}', 5))
 
     p, restore = _provider(good, timeout=5)
     try:
@@ -83,3 +86,21 @@ def test_normal_output_still_completes():
     finally:
         restore()
     assert resp.status == "completed" and resp.cost_usd == 0.01
+
+
+def test_concurrent_chunk_with_output_list_is_parsed():
+    def good(request):
+        sse = (
+            'event: metadata\ndata: {"job_id": "j"}\n\n'
+            'event: chunk\ndata: ' + json.dumps({"output": [{"role": "a", "content": "{\"x\": 1}"}, {"role": "b", "content": "{\"y\": 2}"}]}) + '\n\n'
+            'event: usage\ndata: {"total_tokens": 8, "total_cost": 0.02}\n\n'
+            'event: end\ndata: {"status": "success"}\n\n'
+        )
+        return httpx.Response(200, text=sse)
+
+    p, restore = _provider(good, timeout=5)
+    try:
+        resp = asyncio.run(p.submit_task(_req()))
+    finally:
+        restore()
+    assert [r.raw_output for r in resp.agent_results][:2] == ['{"x": 1}', '{"y": 2}']

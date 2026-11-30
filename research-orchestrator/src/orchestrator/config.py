@@ -35,7 +35,7 @@ class OrchestratorSettings(BaseSettings):
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     max_concurrency: int = 4
-    request_timeout_seconds: float = 300.0
+    request_timeout_seconds: float = 600.0
     max_retries: int = 3
     global_budget_usd: float = 5.00
     default_project_budget_usd: float = 1.50
