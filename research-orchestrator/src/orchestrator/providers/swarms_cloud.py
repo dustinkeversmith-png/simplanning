@@ -19,6 +19,25 @@ from orchestrator.providers.base import (
 )
 
 
+
+class SwarmsRunError(RuntimeError):
+    """The swarm call returned HTTP 200 but produced no usable agent output."""
+
+    def __init__(self, message: str, cost_usd: float = 0.0) -> None:
+        super().__init__(message)
+        self.cost_usd = cost_usd
+
+
+_ERROR_MARKERS = ("litellm.", "RateLimitError", "no credits remaining", "AuthenticationError")
+
+
+def _is_upstream_error(text: str) -> bool:
+    t = (text or "").strip()
+    return not t or (t.startswith("Error:") and any(m in t for m in _ERROR_MARKERS + ("failed:",))) or any(
+        m in t[:400] for m in _ERROR_MARKERS
+    )
+
+
 class SwarmsCloudProvider(ResearchProvider):
     name = "swarms_cloud"
 
@@ -113,6 +132,17 @@ class SwarmsCloudProvider(ResearchProvider):
             # Never treat missing billing as zero: assume a conservative per-agent fee.
             raw_cost = 0.05 * max(1, len(request.agents))
         cost_usd = float(raw_cost)
+
+        if str(data.get("status", "success")).lower() not in {"success", "completed"}:
+            raise SwarmsRunError(f"Swarm status {data.get('status')!r}", cost_usd=cost_usd)
+        texts = [
+            (it.get("content", "") if isinstance(it, dict) else str(it))
+            for it in (outputs if isinstance(outputs, list) else [outputs])
+        ]
+        bad = [t for t in texts if _is_upstream_error(t)]
+        if bad and len(bad) == len(texts):
+            # The API returns HTTP 200 with the upstream error text as the "output".
+            raise SwarmsRunError(f"Upstream model error: {str(bad[0])[:300]}", cost_usd=cost_usd)
 
         agent_results: list[AgentResult] = []
         if isinstance(outputs, list):

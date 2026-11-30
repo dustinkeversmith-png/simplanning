@@ -362,7 +362,17 @@ class ResearchPipelineRunner:
                 max_loops=int(swarm_cfg.get("max_loops", 1)),
             )
 
-            resp = await self.provider.submit_task(req)
+            try:
+                resp = await self.provider.submit_task(req)
+            except Exception as exc:  # noqa: BLE001
+                with self.db.session() as session:
+                    failed_run = session.get(SwarmRun, sw_run_id)
+                    if failed_run is not None:
+                        failed_run.status = "failed"
+                        failed_run.error_message = str(exc)[:1000]
+                        failed_run.cost_usd = float(getattr(exc, "cost_usd", 0.0) or 0.0)
+                        failed_run.completed_at = datetime.now(timezone.utc)
+                raise
 
             ingested_summaries: list[dict[str, Any]] = []
             with self.db.session() as session:

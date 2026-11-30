@@ -52,3 +52,34 @@ def test_5xx_is_not_retried():
     finally:
         restore()
     assert len(calls) == 1
+
+
+def test_upstream_error_in_200_body_raises():
+    def ok_but_error(request):
+        return httpx.Response(200, json={
+            "status": "success", "job_id": "j",
+            "output": [{"role": "a", "content": "Error: Agent 'a': model 'm' failed: litellm.RateLimitError: no credits remaining"}],
+            "usage": {"total_tokens": 0, "total_cost": 0.01},
+        })
+
+    p, restore = _provider(ok_but_error, timeout=5)
+    try:
+        with pytest.raises(swarms_cloud.SwarmsRunError):
+            asyncio.run(p.submit_task(_req()))
+    finally:
+        restore()
+
+
+def test_normal_output_still_completes():
+    def good(request):
+        return httpx.Response(200, json={
+            "status": "success", "job_id": "j", "output": [{"role": "a", "content": "{\"ok\": true}"}],
+            "usage": {"total_tokens": 5, "total_cost": 0.01},
+        })
+
+    p, restore = _provider(good, timeout=5)
+    try:
+        resp = asyncio.run(p.submit_task(_req()))
+    finally:
+        restore()
+    assert resp.status == "completed" and resp.cost_usd == 0.01
