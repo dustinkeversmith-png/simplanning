@@ -1,32 +1,33 @@
+# Models verified working through Swarms Cloud /v1/swarm/completions (probed 2026-11-30).
+# Not working at probe time: OpenAI models (Swarms upstream out of credits), gemini-* (missing
+# google.auth on their side), deepseek-* (auth/provider errors), claude-sonnet-4-5 (not found).
+# No non-Anthropic family was available, so "independent" verification is a different Claude
+# model, not a different model family.
 tiers:
   cheap_fast:
     preferred_models:
-      - openai/gpt-4o-mini
-      - google/gemini-2.0-flash-001
-      - gpt-4o-mini
+      - claude-haiku-5-5
+      - claude-haiku-4-5
     require_structured_outputs: true
     max_cost_per_1m_input_usd: 0.50
 
   medium:
     preferred_models:
-      - openai/gpt-4.1-mini
-      - anthropic/claude-3.5-haiku
-      - gpt-4.1-mini
+      - claude-sonnet-4-6
+      - claude-sonnet-5-5
     require_structured_outputs: true
-    max_cost_per_1m_input_usd: 2.00
+    max_cost_per_1m_input_usd: 4.00
 
   strong_reasoning:
     preferred_models:
-      - openai/o3-mini
-      - anthropic/claude-3.7-sonnet
-      - gpt-4.1
+      - claude-opus-5-5
+      - claude-sonnet-5-5
     require_structured_outputs: true
     max_cost_per_1m_input_usd: 15.00
 
   independent_verifier:
     preferred_models:
-      - anthropic/claude-3.7-sonnet
-      - google/gemini-2.5-pro-preview
-      - gpt-4.1
+      - claude-sonnet-4-6
+      - claude-opus-5-5
     require_structured_outputs: true
     max_cost_per_1m_input_usd: 15.00

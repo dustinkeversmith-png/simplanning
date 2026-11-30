@@ -43,4 +43,4 @@ class RegistryLoader:
         for candidate in preferred:
             if candidate in avail_ids:
                 return candidate
-        return next(iter(avail_ids), preferred[0])
+        return preferred[0]  # never fall back to an arbitrary listed model
