@@ -7,8 +7,8 @@ mcp_chrome_cdp/.env
 # Virtual environments & toolchains
 .venv/
 **/.venv/
-sim_env/
-tools/
+/sim_env/
+/tools/
 
 # Simulation outputs, large datasets & binaries
 *.zip
