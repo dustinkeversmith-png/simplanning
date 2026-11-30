@@ -7,4 +7,5 @@
 {"id": "EXP-C1", "tests": "H-C1", "status": "NOT RUN", "cost": "medium"}
 {"id": "EXP-C2a", "tests": "H-C2", "status": "MEASURED", "script": "research/experiments/repressilator_robustness.py", "results": "research/experiments/repressilator_robustness_results.json", "summary": "Fraction oscillating 0.797/0.662/0.420 at x1.5/x2/x4 uncertainty; Spearman with n 0.69/0.80/0.73."}
 {"id": "EXP-C2b", "tests": "H-C2", "status": "NOT RUN", "design": "Toggle switch and another oscillator with Sobol indices"}
-{"id": "EXP-B4c", "tests": "H-B4", "status": "NOT RUN", "design": "Hydrogen chains and small clusters: fragment error vs active-space entropy", "cost": "medium"}
+{"id": "EXP-B4c", "tests": "H-B4", "status": "MEASURED", "cost": "medium", "script": "research/experiments/hydrogen_chain_fragments.py; hydrogen_entanglement.py", "results": "research/experiments/hydrogen_*_results.json", "summary": "H chains N=10,12 STO-3G FCI: fragment error and bipartite entropy fall together as spacing grows (Spearman +1.00 over one control parameter); natural-orbital entropy goes the opposite way; length scan does not track entropy."}
+{"id": "EXP-B4d", "tests": "H-B4", "status": "NOT RUN", "design": "Decouple spacing, locality and entanglement; larger basis; embedding", "cost": "medium"}

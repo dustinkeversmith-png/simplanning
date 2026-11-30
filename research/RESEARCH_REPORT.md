@@ -84,6 +84,63 @@ conditions change and the ground state differs, so error can oscillate with k. T
 ln 2 cat-state artefact. 1D spin chains with k ≤ 14 only: nothing here applies to molecules or to quantum
 hardware without a molecular test case.
 
+### 1.3 Molecular test: hydrogen chains (EXP-B4c, MEASURED)
+`experiments/hydrogen_chain_fragments.py`, `hydrogen_entanglement.py` (PySCF 2.15, FCI, minimal STO-3G basis).
+Linear H_N chains, spacing R. Fragment estimate of size k = inclusion–exclusion over overlapping neutral
+k-atom windows, each solved exactly by FCI: `E_est(N,k) = (N-k+1)E(k) - (N-k)E(k-1)`. Reference: FCI of the whole
+chain. Two correlation measures: **S_half**, the real bipartite entanglement entropy across the chain's centre
+(site-orbital basis; the routine reproduces the free-fermion value on a single determinant to 6 digits, which checks
+the fermion signs), and **S_NO**, a natural-orbital occupation entropy.
+
+N = 10 (10 spacings):
+
+| R (Å) | S_half (bipartite) | S_NO/atom | binding/atom (Ha) | error/atom k=4 (Ha) | rel. error k=4 | rel. error k=8 |
+|---|---|---|---|---|---|---|
+| 0.7 | 1.476 | 0.123 | -0.0358 | 7.3e-02 | 2.03 | 0.411 |
+| 0.8 | 1.457 | 0.165 | -0.0618 | 5.8e-02 | 0.93 | 0.185 |
+| 0.9 | 1.434 | 0.216 | -0.0712 | 4.6e-02 | 0.65 | 0.127 |
+| 1.0 | 1.405 | 0.279 | -0.0714 | 3.7e-02 | 0.52 | 0.101 |
+| 1.2 | 1.329 | 0.443 | -0.0587 | 2.4e-02 | 0.41 | 0.077 |
+| 1.5 | 1.168 | 0.766 | -0.0330 | 1.1e-02 | 0.35 | 0.064 |
+| 1.8 | 0.996 | 1.066 | -0.0148 | 4.8e-03 | 0.32 | 0.060 |
+| 2.0 | 0.905 | 1.203 | -0.0080 | 2.6e-03 | 0.32 | 0.059 |
+| 2.5 | 0.776 | 1.351 | -0.0015 | 4.7e-04 | 0.31 | 0.057 |
+| 3.0 | 0.736 | 1.381 | -0.0002 | 7.3e-05 | 0.30 | 0.055 |
+
+N = 12 cross-check (FCI of 12 atoms, about 850k determinants):
+
+| R (Å) | S_half | error/atom k=4 (Ha) | error/atom k=10 (Ha) |
+|---|---|---|---|
+| 1.0 | 1.090 | 4.1e-02 | 4.9e-03 |
+| 1.5 | 0.858 | 1.3e-02 | 1.4e-03 |
+| 2.0 | 0.659 | 2.8e-03 | 3.2e-04 |
+| 3.0 | 0.401 | 8.2e-05 | 9.7e-06 |
+
+**Findings.**
+1. **Fragment error falls as the chain is stretched, and so does the bipartite entanglement.** Across the 10
+   spacings, S_half falls from 1.48 to 0.74 and the k=4 error per atom falls from 7.3e-2 Ha to 7.3e-5 Ha, a rank correlation of
+   **+1.00** (Spearman, both for absolute and relative error). N = 12 shows the same direction at its four spacings.
+   Within this family, more bipartite entanglement goes with larger fragment error, as hypothesised.
+2. **The natural-orbital entropy goes the other way** (rank correlation **−1.00**). S_NO grows to its dissociation
+   limit of 2 ln 2 per atom because every atom becomes half-filled. It measures local multi-reference character, not
+   the cross-cut correlation that fragments have to capture. "Strongly correlated" in that sense does **not**
+   predict poor fragments; here the strongly correlated, stretched chain is the easy case for fragments.
+3. **Per-atom errors are not small even where fragments are easy.** At k=4 the relative error is still about
+   0.3 of the binding energy at large spacing, and above 1 (200%) at R=0.7 Å, where the chain is compressed and
+   strongly bonded. Decay with fragment size k is roughly exponential, rate about 0.36–0.40 per atom at every spacing.
+4. **A second axis does not support a simple entropy story.** At fixed spacing, varying chain length N, S_half
+   alternates with the parity of the half-chain (N=6: 1.36, N=8: 0.97, N=10: 1.41 at R=1.0, versus N=12: 1.09) while the
+   per-atom fragment error rises smoothly with N. So S_half does not track error along that axis.
+
+**Caveats (important).**
+- Spacing R changes bond strength, locality **and** entanglement together. A rank correlation of 1.00 over a
+  single control parameter is only a monotonicity statement, not evidence that entanglement causes the error.
+  I did not separate them.
+- STO-3G is a minimal basis. Absolute energies, binding and entanglement all change in larger bases.
+- Fragments are isolated neutral windows with no embedding, so this tests the simplest possible fragment method.
+- 1D chains only, up to 12 atoms, no iron–sulfur-type clusters.
+- The relative error above 1 at R=0.7 Å means that estimator should not be used there at all, not that the trend is subtle.
+
 ### 1.2 Robustness of a repressilator to parameter uncertainty
 `experiments/repressilator_robustness.py` → `repressilator_robustness_results.json`. Elowitz–Leibler
 style 6-ODE model, nominal (α=216, α0=0.216, β=0.2, n=2) oscillates. 400 log-uniform draws per row.
@@ -230,9 +287,8 @@ description, measured total and bulk conductivity, temperature, and cell geometr
 models cannot be validated against manufacturable cells.
 
 ### OPP-B4: When do fragment methods fail? (partly MEASURED)
-See section 1.1. **Done: EXP-B4b (section 1.1b).** The outcome is estimator-dependent. **Next (EXP-B4c):** a molecular test case,
-such as hydrogen chains or small iron-sulfur-like clusters, comparing fragment errors against active-space
-entanglement. Do not extrapolate from spin chains.
+See section 1.1. **Done: EXP-B4b (section 1.1b).** The outcome is estimator-dependent. **Done: EXP-B4c on hydrogen chains (section 1.3).** Next (EXP-B4d): disentangle spacing, locality and entanglement
+(e.g. vary geometry at fixed entropy), try a larger basis, and add embedding.
 
 ### Quantum vs classical (position)
 The measured result gives no evidence that quantum methods are needed for fragment-type problems in 1D.
