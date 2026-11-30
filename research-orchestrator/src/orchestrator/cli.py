@@ -59,6 +59,8 @@ def main() -> None:
     rep = sub.add_parser("compile-report", help="Compile MORNING_REPORT.md from persisted database state")
     rep.add_argument("--output", default="MORNING_REPORT.md")
 
+    sub.add_parser("verify-sources", help="Check cited sources against arXiv/Crossref/HTTP (no LLM, no cost)")
+
     args = parser.parse_args()
     settings = OrchestratorSettings()
     db = DatabaseManager(settings.database_url)
@@ -129,6 +131,11 @@ def main() -> None:
             )
         )
         print(json.dumps(result, indent=2))
+    elif args.command == "verify-sources":
+        from orchestrator.tools.verify_sources import verify_all_sources
+
+        with db.session() as session:
+            print(json.dumps(asyncio.run(verify_all_sources(session)), indent=2))
     elif args.command == "compile-report":
         db.init_schema()
         out_path = Path(args.output)

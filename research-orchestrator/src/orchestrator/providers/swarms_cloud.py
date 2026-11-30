@@ -250,6 +250,13 @@ class SwarmsCloudProvider(ResearchProvider):
                 )
             )
 
+        # Swarms bills per swarm, not per agent: split the real cost so the budget ledger is exact.
+        if agent_results:
+            share = round(cost_usd / len(agent_results), 6)
+            for ar in agent_results:
+                if not ar.cost_usd:
+                    ar.cost_usd = share
+
         return ProviderResponse(
             provider=self.name,
             provider_run_id=run_id,
