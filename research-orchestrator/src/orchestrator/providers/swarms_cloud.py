@@ -92,7 +92,12 @@ class SwarmsCloudProvider(ResearchProvider):
         outputs = data.get("output") or data.get("outputs") or []
         usage = data.get("usage") or {}
         total_tokens = int(usage.get("total_tokens", 0))
-        cost_usd = float(usage.get("cost_usd", data.get("cost", 0.0)) or 0.0)
+        billing = usage.get("billing_info") or {}
+        raw_cost = usage.get("total_cost", billing.get("total_cost", usage.get("cost_usd", data.get("cost"))))
+        if raw_cost is None:
+            # Never treat missing billing as zero: assume a conservative per-agent fee.
+            raw_cost = 0.05 * max(1, len(request.agents))
+        cost_usd = float(raw_cost)
 
         agent_results: list[AgentResult] = []
         if isinstance(outputs, list):
@@ -115,8 +120,8 @@ class SwarmsCloudProvider(ResearchProvider):
                     model_name=ag.model_name,
                     role_tier=ag.role_tier,
                     raw_output=str(outputs),
-                    prompt_tokens=int(usage.get("prompt_tokens", 0)),
-                    completion_tokens=int(usage.get("completion_tokens", 0)),
+                    prompt_tokens=int(usage.get("prompt_tokens", usage.get("input_tokens", 0))),
+                    completion_tokens=int(usage.get("completion_tokens", usage.get("output_tokens", 0))),
                     cost_usd=cost_usd,
                 )
             )
