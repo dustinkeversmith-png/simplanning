@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any
 from uuid import uuid4
 
+import asyncio
+
 import httpx
 
 from orchestrator.providers.base import (
@@ -20,7 +22,7 @@ from orchestrator.providers.base import (
 class SwarmsCloudProvider(ResearchProvider):
     name = "swarms_cloud"
 
-    def __init__(self, api_key: str, base_url: str = "https://api.swarms.world", timeout: float = 90.0) -> None:
+    def __init__(self, api_key: str, base_url: str = "https://api.swarms.world", timeout: float = 300.0) -> None:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
@@ -87,7 +89,20 @@ class SwarmsCloudProvider(ResearchProvider):
                 resp.raise_for_status()
                 return resp.json()
 
-        data = await with_exponential_backoff(_call, timeout_seconds=self.timeout)
+        # Paid POST: never retry on timeout or 5xx. The server may still be processing (and
+        # billing) the abandoned request, so a retry can double-charge for discarded output.
+        # Only HTTP 429 (rejected before processing) is retried, a bounded number of times.
+        data = None
+        for attempt in range(3):
+            try:
+                data = await asyncio.wait_for(_call(), timeout=self.timeout)
+                break
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code == 429 and attempt < 2:
+                    await asyncio.sleep(min(float(exc.response.headers.get("retry-after", 5)), 30))
+                    continue
+                raise
+        assert data is not None
         run_id = str(data.get("job_id") or data.get("id") or f"swarms_{uuid4().hex[:10]}")
         outputs = data.get("output") or data.get("outputs") or []
         usage = data.get("usage") or {}
