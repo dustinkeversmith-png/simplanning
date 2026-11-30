@@ -32,3 +32,4 @@ __pycache__/
 .pytest_cache/
 research-orchestrator/data/
 data/
+mcp_chrome_cdp/
