@@ -62,3 +62,7 @@ A second pass investigates five edge cases from the first run against **Semantic
 python3 deep_edge_dossier.py            # fetch (cached) + analyse + render
 python3 deep_edge_dossier.py --render   # re-analyse and re-render from cache
 ```
+
+## Repository status note
+
+The pipeline scripts referenced above (`macro_landscape_mapper.py`, `deep_edge_dossier.py`, etc.) and the `research-orchestrator/` package are not present on this branch. They were removed in commit `7ca64df` ("new environment"). `data/` is git-ignored, so generated datasets are not tracked either. Check out `b361911` or earlier to recover the code.
