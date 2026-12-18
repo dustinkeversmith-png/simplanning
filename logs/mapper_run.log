@@ -1,0 +1,108 @@
+[22:08:29] ===== DOMAIN climate: Advanced Climate Materials & Radical Remediations =====
+[22:08:33] climate/pdrc_polymers: running unique total = 8
+[22:08:40] climate/atmospheric_window_emitters: running unique total = 15
+[22:08:47] climate/passive_heat_dissipation: running unique total = 23
+[22:08:54] climate/pfas_destruction: running unique total = 30
+[22:09:01] climate/cf_bond_activation: running unique total = 36
+[22:09:08] climate/supercritical_systems: running unique total = 44
+[22:09:22] climate/carbon_capture_sorbents: running unique total = 52
+[22:09:33] climate/co2_electroreduction: running unique total = 60
+[22:09:40] climate/ml_materials_discovery: running unique total = 68
+[22:10:04] climate/pdrc_polymers: {'<=2016': 1, '2017-2020': 13, '2021-2023': 16, '2024-2026': 12} total=42
+[22:10:30] climate/atmospheric_window_emitters: {'<=2016': 36, '2017-2020': 10, '2021-2023': 9, '2024-2026': 10} total=65
+[22:10:42] climate/passive_heat_dissipation: {'<=2016': 29, '2017-2020': 15, '2021-2023': 25, '2024-2026': 42} total=111
+[22:10:54] climate/pfas_destruction: {'<=2016': 8, '2017-2020': 5, '2021-2023': 18, '2024-2026': 16} total=47
+[22:11:06] climate/cf_bond_activation: {'<=2016': 5, '2017-2020': 2, '2021-2023': 4, '2024-2026': 3} total=14
+[22:11:19] climate/supercritical_systems: {'<=2016': 18, '2017-2020': 16, '2021-2023': 25, '2024-2026': 21} total=80
+[22:11:31] climate/carbon_capture_sorbents: {'<=2016': 0, '2017-2020': 2, '2021-2023': 21, '2024-2026': 40} total=63
+[22:11:44] climate/co2_electroreduction: {'<=2016': 1, '2017-2020': 5, '2021-2023': 4, '2024-2026': 16} total=26
+[22:11:56] climate/ml_materials_discovery: {'<=2016': 0, '2017-2020': 14, '2021-2023': 42, '2024-2026': 111} total=167
+[22:13:51] climate: concepts {'radiative_cooling': 1932, 'pfas': 47, 'cf_bond': 628, 'supercritical': 80, 'machine_learning': 409073, 'durability': 12475, 'life_cycle': 2181, 'electrochemical': 3321} universe=425215
+/usr/local/lib/python3.13/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+[22:13:55]   pdf probe 2610.41932: 2 limitation sentences
+[22:14:00]   pdf probe 2610.38236: 4 limitation sentences
+[22:14:00] ===== DOMAIN computing: Domain-Native & Non-Von Neumann Computing =====
+[22:14:04] computing/thermodynamic_probabilistic: running unique total = 8
+[22:14:11] computing/ising_machines: running unique total = 16
+[22:14:18] computing/photonic_matrix_accel: running unique total = 24
+[22:14:25] computing/analog_in_memory: running unique total = 32
+[22:14:32] computing/rram_nonidealities: running unique total = 39
+[22:14:39] computing/neuromorphic_silicon: running unique total = 47
+[22:14:46] computing/on_chip_learning: running unique total = 55
+[22:14:54] computing/reversible_landauer: running unique total = 63
+[22:15:01] computing/physical_neural_networks: running unique total = 70
+[22:15:11] computing/thermodynamic_probabilistic: {'<=2016': 71, '2017-2020': 67, '2021-2023': 85, '2024-2026': 193} total=416
+[22:15:24] computing/ising_machines: {'<=2016': 14, '2017-2020': 56, '2021-2023': 121, '2024-2026': 256} total=447
+[22:15:36] computing/photonic_matrix_accel: {'<=2016': 5, '2017-2020': 11, '2021-2023': 45, '2024-2026': 72} total=133
+[22:15:48] computing/analog_in_memory: {'<=2016': 0, '2017-2020': 25, '2021-2023': 53, '2024-2026': 116} total=194
+[22:16:01] computing/rram_nonidealities: {'<=2016': 44, '2017-2020': 58, '2021-2023': 65, '2024-2026': 121} total=288
+[22:16:13] computing/neuromorphic_silicon: {'<=2016': 30, '2017-2020': 160, '2021-2023': 183, '2024-2026': 341} total=714
+[22:16:26] computing/on_chip_learning: {'<=2016': 1, '2017-2020': 22, '2021-2023': 18, '2024-2026': 34} total=75
+[22:16:38] computing/reversible_landauer: {'<=2016': 215, '2017-2020': 117, '2021-2023': 97, '2024-2026': 102} total=531
+[22:16:51] computing/physical_neural_networks: {'<=2016': 12, '2017-2020': 17, '2021-2023': 38, '2024-2026': 133} total=200
+[22:18:45] computing: concepts {'ising': 447, 'photonic_nn': 1105, 'memristive': 1679, 'neuromorphic': 3715, 'in_memory': 3850, 'probabilistic': 397, 'transformer_llm': 257300, 'combinatorial_opt': 4040} universe=269361
+[22:18:49]   pdf probe 2611.02520: 10 limitation sentences
+[22:18:53]   pdf probe 2611.03735: 9 limitation sentences
+[22:18:53] ===== DOMAIN physical_ai: Physical AI & Real-Time Cyber-Physical Systems =====
+[22:18:58] physical_ai/neural_physics_simulators: running unique total = 8
+[22:19:20] physical_ai/differentiable_physics: running unique total = 16
+[22:19:28] physical_ai/world_models_robotics: running unique total = 24
+[22:19:35] physical_ai/event_based_sensing: running unique total = 32
+[22:19:42] physical_ai/realtime_multimodal_fusion: running unique total = 40
+[22:19:49] physical_ai/sim_to_real: running unique total = 48
+[22:19:56] physical_ai/safe_learning_control: running unique total = 56
+[22:20:05] physical_ai/deterministic_inference_wcet: running unique total = 64
+[22:20:25] physical_ai/vision_language_action: running unique total = 72
+[22:20:40] physical_ai/neural_physics_simulators: {'<=2016': 60, '2017-2020': 107, '2021-2023': 212, '2024-2026': 522} total=901
+[22:20:50] physical_ai/differentiable_physics: {'<=2016': 3, '2017-2020': 39, '2021-2023': 151, '2024-2026': 378} total=571
+[22:21:04] physical_ai/world_models_robotics: {'<=2016': 15, '2017-2020': 21, '2021-2023': 74, '2024-2026': 1111} total=1221
+[22:21:17] physical_ai/event_based_sensing: {'<=2016': 7, '2017-2020': 136, '2021-2023': 351, '2024-2026': 866} total=1360
+[22:21:29] physical_ai/realtime_multimodal_fusion: {'<=2016': 0, '2017-2020': 7, '2021-2023': 9, '2024-2026': 26} total=42
+[22:21:41] physical_ai/sim_to_real: {'<=2016': 2, '2017-2020': 143, '2021-2023': 458, '2024-2026': 1601} total=2204
+[22:21:54] physical_ai/safe_learning_control: {'<=2016': 0, '2017-2020': 28, '2021-2023': 147, '2024-2026': 399} total=574
+[22:22:06] physical_ai/deterministic_inference_wcet: {'<=2016': 4, '2017-2020': 78, '2021-2023': 112, '2024-2026': 179} total=373
+[22:22:19] physical_ai/vision_language_action: {'<=2016': 2, '2017-2020': 0, '2021-2023': 7, '2024-2026': 2560} total=2569
+[22:24:14] physical_ai: concepts {'event_camera': 1360, 'spiking': 12027, 'world_model': 4552, 'learned_sim': 2604, 'formal_verification': 2321, 'latency': 77031, 'sim_to_real': 2204, 'foundation_robot': 2891} universe=101186
+[22:24:17]   pdf probe 2611.05372: 2 limitation sentences
+[22:24:22]   pdf probe 2611.05249: 1 limitation sentences
+[22:24:22] ===== DOMAIN security: Edge Defense & Physical Hardware Security =====
+[22:24:26] security/mlkem_side_channel: running unique total = 7
+[22:24:34] security/mldsa_side_channel_fault: running unique total = 11
+[22:24:42] security/pqc_masking: running unique total = 18
+[22:24:49] security/riscv_fault_injection: running unique total = 26
+[22:24:56] security/fault_countermeasures: running unique total = 33
+[22:25:03] security/dl_side_channel_attacks: running unique total = 41
+[22:25:10] security/accelerator_side_channels: running unique total = 49
+[22:25:20] security/neuromorphic_anomaly: running unique total = 57
+[22:25:28] security/tinyml_anomaly_edge: running unique total = 65
+[22:25:37] security/mlkem_side_channel: {'<=2016': 0, '2017-2020': 2, '2021-2023': 3, '2024-2026': 26} total=31
+[22:25:50] security/mldsa_side_channel_fault: {'<=2016': 0, '2017-2020': 1, '2021-2023': 3, '2024-2026': 18} total=22
+[22:26:02] security/pqc_masking: {'<=2016': 42, '2017-2020': 30, '2021-2023': 33, '2024-2026': 96} total=201
+[22:26:15] security/riscv_fault_injection: {'<=2016': 2, '2017-2020': 2, '2021-2023': 7, '2024-2026': 20} total=31
+[22:26:27] security/fault_countermeasures: {'<=2016': 5, '2017-2020': 7, '2021-2023': 18, '2024-2026': 17} total=47
+[22:26:39] security/dl_side_channel_attacks: {'<=2016': 1, '2017-2020': 15, '2021-2023': 19, '2024-2026': 24} total=59
+[22:26:52] security/accelerator_side_channels: {'<=2016': 0, '2017-2020': 4, '2021-2023': 9, '2024-2026': 12} total=25
+[22:27:04] security/neuromorphic_anomaly: {'<=2016': 2, '2017-2020': 14, '2021-2023': 11, '2024-2026': 46} total=73
+[22:27:17] security/tinyml_anomaly_edge: {'<=2016': 0, '2017-2020': 2, '2021-2023': 7, '2024-2026': 31} total=40
+[22:29:39] security: concepts {'lattice_pqc': 1170, 'side_channel': 1511, 'fault_injection': 579, 'riscv': 860, 'masking': 84, 'neuromorphic': 12027, 'anomaly_detection': 9764, 'formal_verification': 1745} universe=27241
+[22:29:43]   pdf probe 2611.04835: 5 limitation sentences
+[22:29:47]   pdf probe 2611.02250: 8 limitation sentences
+[22:29:47] ===== CROSS-DOMAIN BRIDGES =====
+[22:29:57] bridge prob_hw_for_molecular_sampling: total=21 {'<=2016': 4, '2017-2020': 1, '2021-2023': 6, '2024-2026': 10}
+[22:30:18] bridge ising_inverse_photonic_design: total=10 {'<=2016': 2, '2017-2020': 3, '2021-2023': 1, '2024-2026': 4}
+[22:30:28] bridge rc_for_compute_thermal: total=240 {'<=2016': 107, '2017-2020': 33, '2021-2023': 42, '2024-2026': 58}
+[22:30:44] bridge neural_operator_reactors: total=39 {'<=2016': 0, '2017-2020': 2, '2021-2023': 7, '2024-2026': 30}
+[22:30:54] bridge ml_for_pfas: total=19 {'<=2016': 2, '2017-2020': 3, '2021-2023': 9, '2024-2026': 5}
+[22:31:06] bridge analog_mpc: total=141 {'<=2016': 6, '2017-2020': 20, '2021-2023': 46, '2024-2026': 69}
+[22:31:19] bridge neuromorphic_event_robotics: total=170 {'<=2016': 2, '2017-2020': 22, '2021-2023': 39, '2024-2026': 107}
+[22:31:31] bridge imc_for_pqc: total=148 {'<=2016': 16, '2017-2020': 7, '2021-2023': 34, '2024-2026': 91}
+[22:31:44] bridge prob_hw_lattice_sampling: total=15 {'<=2016': 1, '2017-2020': 1, '2021-2023': 4, '2024-2026': 9}
+[22:31:56] bridge memristor_side_channel_puf: total=15 {'<=2016': 0, '2017-2020': 3, '2021-2023': 6, '2024-2026': 6}
+[22:32:09] bridge neuromorphic_power_trace_monitor: total=27 {'<=2016': 0, '2017-2020': 2, '2021-2023': 8, '2024-2026': 17}
+[22:32:21] bridge pqc_in_control_loops: total=487 {'<=2016': 31, '2017-2020': 57, '2021-2023': 109, '2024-2026': 290}
+[22:32:33] bridge fault_injection_cps: total=71 {'<=2016': 1, '2017-2020': 13, '2021-2023': 14, '2024-2026': 43}
+[22:32:46] bridge event_sensing_security: total=78 {'<=2016': 5, '2017-2020': 19, '2021-2023': 18, '2024-2026': 36}
+[22:32:58] bridge radiative_cooling_ml_design: total=46 {'<=2016': 7, '2017-2020': 9, '2021-2023': 8, '2024-2026': 22}
+[22:33:11] bridge thermodynamic_hw_for_physics_sim: total=216 {'<=2016': 20, '2017-2020': 27, '2021-2023': 57, '2024-2026': 112}
+[22:33:11] DONE -> /home/user/frontier-edge-discovery/data/landscape_metrics.json  (275 papers sampled, 356 arXiv count queries cached)
