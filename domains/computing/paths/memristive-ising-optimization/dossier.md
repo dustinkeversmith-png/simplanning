@@ -175,7 +175,7 @@ Fabricated memristive Ising demos are typically tens to a few hundred spins, whi
 - **Hypothesis:** Volatile diffusive memristors used as stochastic spins (true-random, tunable bias) let a crossbar sample Boltzmann distributions with the effective sample size per joule >=10x that of digital pseudo-random p-bit emulation.
 - **Falsified if:** Device-to-device and cycle-to-cycle bias drift requires per-spin calibration often enough that the calibration energy erases the advantage.
 
-The full experimental protocol is in [`ACTIONABLE_LAB_PROTOCOLS.md`](../ACTIONABLE_LAB_PROTOCOLS.md).
+The full experimental protocol is in [`protocol.md`](protocol.md).
 
 ## Appendix: most-cited papers in corpus
 

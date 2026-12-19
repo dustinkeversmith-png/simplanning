@@ -161,7 +161,7 @@ Destruction of long chains generates short chains, and TFA is the terminal, most
 - **Hypothesis:** Adding Ca2+ (as Ca(OH)2) captures fluoride as CaF2 in situ, cuts HF/fluoride corrosion of nickel alloys by >=5x and keeps the defluorination yield unchanged.
 - **Falsified if:** Ca2+ addition reduces defluorination by more than 10 points (fluoride sink inhibits the mechanism) or does not reduce coupon corrosion rates.
 
-The full experimental protocol is in [`ACTIONABLE_LAB_PROTOCOLS.md`](../ACTIONABLE_LAB_PROTOCOLS.md).
+The full experimental protocol is in [`protocol.md`](protocol.md).
 
 ## Appendix: most-cited papers in corpus
 

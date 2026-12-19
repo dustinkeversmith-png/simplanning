@@ -164,7 +164,7 @@ PDMS/siloxanes are a natural fluorine-free, UV-stable matrix, but cyclic siloxan
 - **Hypothesis:** In humid tropical climates (PWV > 4 cm), selective 8-13 um emitters lose their advantage over broadband emitters for sub-ambient cooling, so fluoropolymers' sharp IR selectivity is not needed where cooling demand is highest.
 - **Falsified if:** Side-by-side field rigs at PWV > 4 cm show selective emitters at least 15% ahead of broadband emitters in net cooling power.
 
-The full experimental protocol is in [`ACTIONABLE_LAB_PROTOCOLS.md`](../ACTIONABLE_LAB_PROTOCOLS.md).
+The full experimental protocol is in [`protocol.md`](protocol.md).
 
 ## Appendix: most-cited papers in corpus
 

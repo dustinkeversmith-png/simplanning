@@ -1,68 +1,65 @@
-# Frontier Edge Discovery: Macro-Landscape Map
+# Research HQ
 
-An automated literature-telemetry pipeline plus an analyst synthesis layer. Together they map four frontier technology domains:
+A plain-markdown research headquarters. Everything is a folder or a `.md` file: no pipeline, no build step. Read on GitHub or in any editor.
 
-1. Advanced climate materials & radical remediation (radiative-cooling photonics, PFAS / C-F cleavage, supercritical systems)
-2. Domain-native & non-von-Neumann computing (thermodynamic/probabilistic, Ising, photonic, analog in-memory, neuromorphic)
-3. Physical AI & real-time cyber-physical systems (learned simulators, event sensing, deterministic control, VLA)
-4. Edge defense & physical hardware security (side-channel and fault resistance of ML-KEM / ML-DSA, RISC-V, neuromorphic tamper sensing)
+**Start here:** [`FINDINGS.md`](FINDINGS.md) has every finding on one page. [`TRACKER.md`](TRACKER.md) has every research path and hypothesis with its status.
 
-## Deliverables
-
-| File | Contents |
-|---|---|
-| [`GLOBAL_FRONTIER_BREAKTHROUGHS.md`](GLOBAL_FRONTIER_BREAKTHROUGHS.md) | Master executive report: ranked breakthrough vectors, saturation map, bridges, graph analytics, data-vs-narrative audit |
-| [`01_climate_materials_and_remediation_landscape.md`](01_climate_materials_and_remediation_landscape.md) | Domain dossier |
-| [`02_non_von_neumann_and_physics_computing_landscape.md`](02_non_von_neumann_and_physics_computing_landscape.md) | Domain dossier |
-| [`03_physical_ai_and_spatial_systems_landscape.md`](03_physical_ai_and_spatial_systems_landscape.md) | Domain dossier |
-| [`04_edge_hardware_security_and_pqc_landscape.md`](04_edge_hardware_security_and_pqc_landscape.md) | Domain dossier |
-| [`macro_research_graph.json`](macro_research_graph.json) | networkx node-link knowledge graph (domains, sub-themes, concepts, co-occurrence edges, papers, gaps, bridges, vectors) |
-| `data/landscape_metrics.json` | All measured telemetry (growth series, concept pairs, bridges, limitation sentences, full-text probes) |
-| `data/raw/*_papers.json` | Raw sampled arXiv records (title, abstract, year, categories, authors) |
-| `data/raw/arxiv_counts.json` | Cache of every arXiv hit-count query (makes re-runs resumable) |
-| `logs/` | Run logs |
-
-## Pipeline
+## Layout
 
 ```
-macro_landscape_mapper.py        -> data/  (arXiv sampling + volume telemetry + limitation mining + PDF probes)
-frontier_knowledge.py            -> analyst layer (consensus, gaps, bridges, falsifiable vectors, scores)
-compile_frontier_synthesis.py    -> graph + 4 dossiers + global report (claims auto-checked against data)
+README.md            you are here: map + how to add things
+FINDINGS.md          consolidated digest of all findings to date
+TRACKER.md           status board: every path, hypothesis, open thread
+domains/             one folder per research domain
+  <domain>/
+    README.md        domain hub: key findings, paths, open threads
+    landscape.md     macro literature map for the domain (if one exists)
+    paths/           focused research paths (deep dives)
+      <path>/
+        README.md    path card: question, status, hypotheses, next steps
+        dossier.md   evidence: literature probes, verdicts, hypotheses
+        protocol.md  experiment plan with kill criteria (optional)
+        notes.md     running log as work happens (optional)
+syntheses/           cross-domain reports (global ranking, protocol portfolio)
+ventures/            venture notes: turning findings into projects or companies
+inbox/               quick-capture: raw ideas not yet sorted
+templates/           copy these to start any new note
+scripts/new.sh       optional helper that copies a template for you
+archive/             retired material: knowledge graph JSON, run logs, pipeline notes
 ```
 
-## Reproduce
+## Domains
 
-```bash
-pip install -q arxiv pymupdf networkx requests
-python3 macro_landscape_mapper.py > logs/mapper_run.log 2>&1
-python3 compile_frontier_synthesis.py
-```
+| Domain | Hub | Paths | Headline |
+|---|---|---:|---|
+| Climate materials & remediation | [`domains/climate-materials/`](domains/climate-materials/) | 2 | PFAS "destruction" claims almost never close the fluorine mass balance; fluoropolymer-free radiative coolers already match fluoropolymer optics, but nobody has proven they last outdoors. |
+| Non-von-Neumann computing | [`domains/computing/`](domains/computing/) | 2 | Analog and physics-native hardware report device wins, but fair system-level energy benchmarks are missing. |
+| Physical AI & cyber-physical systems | [`domains/physical-ai/`](domains/physical-ai/) | 1 | Robot foundation models report average latency, almost never worst-case; safety has to come from the architecture around the model. |
+| Hardware security & PQC | [`domains/hardware-security/`](domains/hardware-security/) | 1 | Masked ML-KEM/ML-DSA is "proven" against idealized leakage models; RISC-V silicon validation is nearly absent. |
+| Energy & power systems | [`domains/energy-systems/`](domains/energy-systems/) | 4 | Geothermal, long-duration storage, MHD pumping and UWBG power devices all under-report long-duration and reliability data. |
 
-Delete `data/raw/arxiv_counts.json` and `data/raw/*_papers.json` to force a fresh crawl. Otherwise cached results are reused.
+## How to add things
 
-## Interpretation caveats
+All of this works by copying a file from [`templates/`](templates/). [`scripts/new.sh`](scripts/new.sh) only saves you the copy step.
 
-- Counts come from arXiv keyword search. They measure **attention, not progress**, they miss synonyms, and they under-index chemistry and environmental engineering.
-- Feasibility and impact scores are explicit analyst judgments. White-space bonuses and SUPPORTED/MIXED/CHALLENGED verdicts are computed mechanically from the data.
+| I want to... | Do this | Helper |
+|---|---|---|
+| Jot down a raw idea | Add a line to [`inbox/README.md`](inbox/README.md) | `scripts/new.sh idea "text"` |
+| Start a new research path in an existing domain | Copy `templates/path/` to `domains/<domain>/paths/<slug>/`, then add a row to the domain README and to `TRACKER.md` | `scripts/new.sh path <domain> <slug> "Title"` |
+| Expand an existing path | Add a `notes.md` log entry, a new hypothesis in `dossier.md`, or a `protocol.md` | n/a |
+| Promote an open thread | Each domain README lists **Open threads**. Pick one, create a path for it, then tick it off | `scripts/new.sh path ...` |
+| Add a whole new domain | Copy `templates/domain-README.md` to `domains/<slug>/README.md` | `scripts/new.sh domain <slug> "Title"` |
+| Write a venture note | Copy `templates/venture.md` to `ventures/<slug>.md` and add it to the ventures index | `scripts/new.sh venture <slug> "Title"` |
+| Write a cross-domain synthesis | Add a file in `syntheses/` | n/a |
 
-## Deep edge-case pass (`deep_edge_dossier.py`)
+### Conventions
 
-A second pass investigates five edge cases from the first run against **Semantic Scholar (journal-wide) plus arXiv**, with relevance filtering, regex extraction of quantitative claims (reflectance, trace counts, latency, degradation vs. defluorination), and open-access full-text reading.
+- **Folder names:** lowercase kebab-case slugs (`pfas-mass-balance-mineralization`).
+- **Path status:** `idea` → `scoping` → `mapped` (literature done) → `protocol-ready` → `active` (experiments running) → `concluded` or `killed`. Keep it current in the path card and in `TRACKER.md`.
+- **Hypothesis IDs:** a short path prefix plus a number (`C-H1`, `LDES-H2`). Every hypothesis states its kill criterion up front.
+- **Verdict words:** CONFIRMED, PARTLY CONFIRMED, OVERSTATED, NOT ESTABLISHED, NOT TESTABLE, CHALLENGED, MIXED, SUPPORTED. Each one cites the evidence that produced it.
+- **Dates:** ISO (`2026-12-18`).
 
-| File | Contents |
-|---|---|
-| [`ACTIONABLE_LAB_PROTOCOLS.md`](ACTIONABLE_LAB_PROTOCOLS.md) | Experimental protocols, rigs, procedures and kill criteria for all five cases |
-| [`dossiers/`](dossiers/) | Five long-form dossiers with mechanical verdicts on each catalog claim |
-| `data/edge_cases_deep_graph.json` | networkx node-link graph (cases, probes, verdicts, contradictions, hypotheses, protocols, papers) |
-| `data/edge_cases_analysis.json` | Aggregated measured statistics |
-| `data/edge_raw/` | Raw corpora and the Semantic Scholar/arXiv query cache |
-| `edge_case_knowledge.py`, `edge_case_render.py` | Analyst layer (prior art, contradictions, hypotheses, protocols) and renderer |
+## Provenance and caveats
 
-```bash
-python3 deep_edge_dossier.py            # fetch (cached) + analyse + render
-python3 deep_edge_dossier.py --render   # re-analyse and re-render from cache
-```
-
-## Repository status note
-
-The pipeline scripts referenced above (`macro_landscape_mapper.py`, `deep_edge_dossier.py`, etc.) and the `research-orchestrator/` package are not present on this branch. They were removed in commit `7ca64df` ("new environment"). `data/` is git-ignored, so generated datasets are not tracked either. Check out `b361911` or earlier to recover the code.
+The current documents came from automated literature passes in Nov 2026 (arXiv, Semantic Scholar, OpenAlex, Crossref). Their provenance lines name scripts that no longer live in this repo; see [`archive/PIPELINE.md`](archive/PIPELINE.md). Literature counts measure **attention, not progress**, they miss synonyms, and chemistry is under-indexed on arXiv. Impact and feasibility scores are analyst judgments; verdicts were computed mechanically from the data.

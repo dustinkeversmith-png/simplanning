@@ -1,6 +1,6 @@
 # GLOBAL FRONTIER BREAKTHROUGHS: Master Executive Report
 
-*Generated 2026-11-04. Corpus: 275 sampled preprints across 4 domains and 36 sub-themes, plus 356 arXiv-wide volume queries (growth curves, 112 concept intersections, 16 cross-domain bridges). Domain dossiers: [`01_climate_materials_and_remediation_landscape.md`](01_climate_materials_and_remediation_landscape.md), [`02_non_von_neumann_and_physics_computing_landscape.md`](02_non_von_neumann_and_physics_computing_landscape.md), [`03_physical_ai_and_spatial_systems_landscape.md`](03_physical_ai_and_spatial_systems_landscape.md), [`04_edge_hardware_security_and_pqc_landscape.md`](04_edge_hardware_security_and_pqc_landscape.md). Graph: [`macro_research_graph.json`](macro_research_graph.json).*
+*Generated 2026-11-04. Corpus: 275 sampled preprints across 4 domains and 36 sub-themes, plus 356 arXiv-wide volume queries (growth curves, 112 concept intersections, 16 cross-domain bridges). Domain dossiers: [climate-materials](../domains/climate-materials/landscape.md), [computing](../domains/computing/landscape.md), [physical-ai](../domains/physical-ai/landscape.md), [hardware-security](../domains/hardware-security/landscape.md). Graph: [`macro_research_graph.json`](../archive/macro_research_graph.json).*
 
 ## 1. Bottom line
 
@@ -198,21 +198,21 @@ A *challenged* gap does not mean the gap is false. It means the topic pair is al
 
 ## 9. Method and limitations
 
-See `macro_landscape_mapper.py` (crawler), `frontier_knowledge.py` (analyst layer) and `compile_frontier_synthesis.py` (fusion). Volume counts come from arXiv keyword search and measure attention, not truth. Synonyms are missed, chemistry is under-indexed, and the 2024-26 window is partial. The climate white-space bonus is partly inflated by that chemistry under-indexing, so read the climate ranking as 'confirmed neglected on the physical-science and computational side'. Feasibility and impact scores are expert judgments made explicit so they can be argued with. Re-running both scripts refreshes every number in this report.
+The generating pipeline is retired; see [`archive/PIPELINE.md`](../archive/PIPELINE.md). Volume counts come from arXiv keyword search and measure attention, not truth. Synonyms are missed, chemistry is under-indexed, and the 2024-26 window is partial. The climate white-space bonus is partly inflated by that chemistry under-indexing, so read the climate ranking as 'confirmed neglected on the physical-science and computational side'. Feasibility and impact scores are expert judgments made explicit so they can be argued with.
 
 ## 10. Physical-sciences extension (deep_physics_frontier.py)
 
-*Added 2026-11-05. Five physical-sciences domains mapped across OpenAlex, Crossref and arXiv (430 relevant papers). Dossiers in [`dossiers/physics/`](dossiers/physics/). Graph: `data/master_physics_graph.json`.*
+*Added 2026-11-05. Five physical-sciences domains mapped across OpenAlex, Crossref and arXiv (430 relevant papers). Dossiers in [`domains/energy-systems/`](../domains/energy-systems/) and [`analog-photonic-pde-solvers`](../domains/computing/paths/analog-photonic-pde-solvers/dossier.md). Graph: `data/master_physics_graph.json`.*
 
 Ranking is by **viability-gap score** (0-5): how rarely each domain's abstracts report long-duration, system-efficiency and reliability metrics. A high score means the deployment-deciding numbers are mostly missing, so a measurement programme there has the most new information to add.
 
 | Domain | Papers | Long-duration | System efficiency | Reliability | Relative-only claims | Simulation-only | Gap score |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Supercritical Geothermal & Extreme Subsurface Materials](dossiers/physics/01_supercritical_geothermal_materials.md) | 85 | 16.5% | 3.5% | 32.9% | 0.0% | 15.3% | **4.12** |
-| [Long-Duration Non-Lithium Grid Storage Chemistry](dossiers/physics/02_long_duration_grid_storage_chemistry.md) | 97 | 19.6% | 3.1% | 41.2% | 2.1% | 6.2% | **3.94** |
-| [Analog Photonic PDE Solvers](dossiers/physics/03_analog_photonic_pde_solvers.md) | 76 | 2.6% | 2.6% | 17.1% | 0.0% | 21.1% | **4.63** |
-| [MHD Liquid-Metal Pumping & Metering for Industrial Heat](dossiers/physics/04_magnetohydrodynamic_liquid_metal_transport.md) | 87 | 10.3% | 1.1% | 24.1% | 1.1% | 17.2% | **4.41** |
-| [Ultra-Wide-Bandgap Power Semiconductors](dossiers/physics/05_ultrawide_bandgap_power_semiconductors.md) | 85 | 8.2% | 2.4% | 35.3% | 1.2% | 7.1% | **4.23** |
+| [Supercritical Geothermal & Extreme Subsurface Materials](../domains/energy-systems/paths/supercritical-geothermal-materials/dossier.md) | 85 | 16.5% | 3.5% | 32.9% | 0.0% | 15.3% | **4.12** |
+| [Long-Duration Non-Lithium Grid Storage Chemistry](../domains/energy-systems/paths/long-duration-grid-storage/dossier.md) | 97 | 19.6% | 3.1% | 41.2% | 2.1% | 6.2% | **3.94** |
+| [Analog Photonic PDE Solvers](../domains/computing/paths/analog-photonic-pde-solvers/dossier.md) | 76 | 2.6% | 2.6% | 17.1% | 0.0% | 21.1% | **4.63** |
+| [MHD Liquid-Metal Pumping & Metering for Industrial Heat](../domains/energy-systems/paths/mhd-liquid-metal-transport/dossier.md) | 87 | 10.3% | 1.1% | 24.1% | 1.1% | 17.2% | **4.41** |
+| [Ultra-Wide-Bandgap Power Semiconductors](../domains/energy-systems/paths/uwbg-power-semiconductors/dossier.md) | 85 | 8.2% | 2.4% | 35.3% | 1.2% | 7.1% | **4.23** |
 
 ### Ranked falsifiable vectors
 

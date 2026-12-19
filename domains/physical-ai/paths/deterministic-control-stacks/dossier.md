@@ -160,7 +160,7 @@ A low-order surrogate fast enough for 1 kHz control may not capture contact-rich
 - **Hypothesis:** An MBPTA/EVT pWCET estimate derived from 10^6 samples bounds the observed maximum over a further 10^8 samples at 10^-9 exceedance.
 - **Falsified if:** The observed maximum in the validation set exceeds the EVT bound, which happens when the timing behaviour violates i.i.d. or EVT assumptions.
 
-The full experimental protocol is in [`ACTIONABLE_LAB_PROTOCOLS.md`](../ACTIONABLE_LAB_PROTOCOLS.md).
+The full experimental protocol is in [`protocol.md`](protocol.md).
 
 ## Appendix: most-cited papers in corpus
 

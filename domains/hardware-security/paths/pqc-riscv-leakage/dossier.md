@@ -157,7 +157,7 @@ The catalog's '<10,000 traces' figure is checked against the trace counts extrac
 - **Hypothesis:** Clock randomisation or jitter raises DL-profiled attack trace counts by at most about 10x against an attacker with alignment preprocessing. It cannot replace masking.
 - **Falsified if:** With jitter enabled, DL attacks with state-of-the-art alignment fail at 100x the traces needed without jitter.
 
-The full experimental protocol is in [`ACTIONABLE_LAB_PROTOCOLS.md`](../ACTIONABLE_LAB_PROTOCOLS.md).
+The full experimental protocol is in [`protocol.md`](protocol.md).
 
 ## Appendix: most-cited papers in corpus
 
