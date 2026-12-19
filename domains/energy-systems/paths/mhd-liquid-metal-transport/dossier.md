@@ -1,6 +1,6 @@
 # MHD Liquid-Metal Pumping & Metering for Industrial Heat: Triad-Tension Dossier
 
-*Generated 2026-11-05 by `deep_physics_frontier.py`. Corpus: 87 relevant papers (sources: semantic_scholar 67, arxiv 20). Evidence types: measured 29, both 27, unspecified 16, simulation 15.*
+*Generated 2026-11-05. Corpus: 87 relevant papers (sources: semantic_scholar 67, arxiv 20). Evidence types: measured 29, both 27, unspecified 16, simulation 15.*
 
 ## 1. The triad
 
@@ -56,22 +56,7 @@ Coil insulation limits force cooling, which lowers system efficiency.
 
 MHD pump designs are commonly validated by simulation, with fewer long-duration loop tests.
 
-## 6. Author-stated limitations (abstracts, newest first)
-
-- (2026, [doi](https://doi.org/10.3390/aerospace13080726)) "Liquid metal, due to its extremely high thermal conductivity, wide liquid phase temperature range, low Prandtl number and electromagnetic pump driving capability, has become a key technology for breaking through the bottleneck of high-heat-flux thermal protection."
-- (2026, [doi](https://doi.org/10.1002/ente.70662)) "However, liquid metals are highly corrosive."
-- (2026, [doi](https://doi.org/10.1016/j.ultras.2026.108214)) "Conventional contact ultrasound imaging, however, is limited in these applications because transducers are highly sensitive to harsh conditions, since harsh environment already include elevated temperatures, often resulting in device failure."
-- (2025, [doi](https://doi.org/10.1117/12.3062476)) "However, this method lacks mass efficiency."
-- (2025, [doi](https://doi.org/10.1002/admt.202401372)) "Duplicating this performance in an artificial system has, however, remained challenging."
-- (2025, [doi](https://doi.org/10.1002/est2.70305)) "However, reducing costs, especially for storage media, is essential for broader adoption."
-- (2025, [doi](https://doi.org/10.52825/solarpaces.v3i.2465)) "However, the effects at lower temperatures are more poorly understood, which is crucial to studying solar thermal power plant systems."
-- (2025, [doi](https://doi.org/10.52825/solarpaces.v3i.2465)) "However, no evidence of LME was found in the 316L-sodium pair at temperatures up to 300 ℃."
-- (2025, [arXiv:2505.08512](https://arxiv.org/abs/2505.08512)) "However, due to the poor wettability of liquid metal on most solid substrates and the complex magnetohydrodynamic (MHD), the realization of stable free surface flow on PFCs surface is challenging."
-- (2024, [doi](https://doi.org/10.1088/1361-6501/ad82fc)) "Accurately measuring the velocity field (VF) of liquid metals is essential for optimizing and controlling high-temperature industrial processes, yet remains a challenging task despite the numerous existing velocimetry techniques."
-- (2024, [doi](https://doi.org/10.1115/ht2024-130602)) "As a result, power cycle pressures and temperatures are not limited by heat transfer fluids, heat exchanger designs, or tube leakage concerns."
-- (2024, [doi](https://doi.org/10.1016/j.net.2024.01.036)) "However, due to its strong corrosive and high operating temperature, it is difficult to accurately measure the flow rate in long-term operating conditions."
-
-## 7. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### MHD-H1
 - **Hypothesis:** An annular linear induction pump with high-temperature ceramic-insulated coils reaches over 30% wire-to-fluid efficiency on a liquid-tin loop at 600 C without active coil cooling.
@@ -80,24 +65,6 @@ MHD pump designs are commonly validated by simulation, with fewer long-duration 
 ### MHD-H2
 - **Hypothesis:** A waveguide ultrasonic transit-time flowmeter stays within 2% of a reference (calorimetric or EM) flow measurement over 1,000 h at 600 C.
 - **Falsified if:** Drift beyond 5% within 1,000 h.
-
-## 8. Protocol
-
-**Objective.** Produce long-duration efficiency and metering-accuracy data for EM pumps on high-temperature liquid-metal loops.
-
-**Rig.**
-- Closed liquid-tin loop (stainless or refractory-lined), 400-700 C, inert cover gas
-- Annular linear induction pump with instrumented coils, wattmeter on supply
-- Reference flow measurement plus clamp-on/waveguide ultrasonic meter
-
-**Metrics.** Wire-to-fluid efficiency; Developed pressure vs. flow; Coil temperature; Flowmeter error vs. reference over time; Wall erosion (mm/yr)
-
-**Kill criteria.**
-- Efficiency < 15%
-- Flowmeter drift > 5%
-- Coil failure < 500 h
-
-**Timeline / cost.** 9-15 months, ~$250-500k (loop construction dominates).
 
 ## Appendix: most-cited papers in corpus
 

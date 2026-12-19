@@ -1,6 +1,6 @@
 # Advanced Climate Materials & Radical Remediations: Macro-Landscape Dossier
 
-*Generated 2026-11-04 by `compile_frontier_synthesis.py` from `data/raw/climate_papers.json` and arXiv volume telemetry. Sample: **68 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
+*Generated 2026-11-04 from arXiv sampling and volume telemetry. Sample: **68 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
 
 ## 0. Executive framing
 
@@ -137,43 +137,6 @@ These pairs were not hand-picked. They are the concept combinations with the low
 | `supercritical` x `durability` | 0 | 80 | 0.00% | 0.0 |
 | `radiative_cooling` x `pfas` | 0 | 47 | 0.00% | 0.0 |
 | `pfas` x `supercritical` | 0 | 47 | 0.00% | 0.0 |
-
-### 3.2 Verbatim limitation signals from the literature
-
-Sentences from sampled abstracts that contain open-problem, bottleneck or limitation language (the most recent first, at most two per sub-theme):
-
-- (2026, `carbon_capture_sorbents`, [2605.24002](https://arxiv.org/abs/2605.24002)) "Although large language models (LLMs) have demonstrated research capabilities, scaling monolithic agents to manage the rigor and complexity of atomistic research remains a challenge."
-- (2026, `pdrc_polymers`, [2606.00565](https://arxiv.org/abs/2606.00565)) "While particle-size optimization is often considered critical for enhancing solar scattering, the role of microsphere diameter once a coating operates in the multiple-scattering regime remains unclear."
-- (2026, `co2_electroreduction`, [2606.09612](https://arxiv.org/abs/2606.09612)) "Controlling product selectivity in plasmonic catalysis, particularly in CO2 reduction (CO2R), remains a central unsolved challenge with direct implications for light-driven fuel and chemical synthesis."
-- (2026, `carbon_capture_sorbents`, [2606.26438](https://arxiv.org/abs/2606.26438)) "At a representative productivity of 0.5 kg CO2 per kg sorbent per day, energy demand is about 2.5 MJ per kg CO2, surpassing typical productivity, energy tradeoffs, but with water losses of 1.4 to 3.5 kg water per kg CO2 due to evaporation, similar to liquid-based systems."
-- (2026, `pdrc_polymers`, [2608.15566](https://arxiv.org/abs/2608.15566)) "However, achieving both strong daytime cooling and vivid, stable colors remains challenging."
-- (2026, `passive_heat_dissipation`, [2609.04705](https://arxiv.org/abs/2609.04705)) "Passive cooling eliminates the energy overhead and mechanical failure modes of fans, making it attractive for edge deployment, yet sustained Deep Neural Network (DNN) inference on passively cooled edge Systems-on-Chip (SoCs) is bottlenecked by thermal throttling."
-- (2026, `supercritical_systems`, [2609.18183](https://arxiv.org/abs/2609.18183)) "While van der Waals (vdW) interactions are well known to be critically important for water under ambient conditions, the influence of the dispersion correction on the properties of HP-HT water as found in Earth's mantle remains largely unexplored."
-- (2026, `ml_materials_discovery`, [2610.38236](https://arxiv.org/abs/2610.38236)) "Chemical kinetics determines molecular stability, reaction selectivity and the evolution of reacting mixtures, but discovering the underlying reaction networks remains challenging."
-- (2025, `cf_bond_activation`, [2506.19760](https://arxiv.org/abs/2506.19760)) "CORMO-RAN tackles the trade-off among service availability, scalability, and energy consumption while (i) preserving xApps' internal state to prevent RAN performance degradation during migration; (ii) accounting for xApp diversity in state size and timing constraints; and (iii) implementing several migration strategies and providing guidelines on best strategies to use based on resource availability and requirements."
-- (2024, `co2_electroreduction`, [2403.01730](https://arxiv.org/abs/2403.01730)) "However, controlling the selectivity of CO2RR products at low overpotential remains a challenge."
-- (2022, `ml_materials_discovery`, [2206.02005](https://arxiv.org/abs/2206.02005)) "To complement the community's ongoing developments, we end with an outlook to some of the important challenges that have yet to be thoroughly explored for large-scale catalyst discovery."
-- (2021, `cf_bond_activation`, [2105.06382](https://arxiv.org/abs/2105.06382)) "All this shows that the burden of proof for involvement of hot electrons has not been met."
-- (2005, `supercritical_systems`, [cond-mat/0501135](https://arxiv.org/abs/cond-mat/0501135)) "The perimeter and shape complexity scale respectively as $L\sim A^{D/2}$ and $C\sim A^q$ in two scaling regions delimited by $A\approx 10^3$."
-
-### 3.3 Full-text probes (PyMuPDF parse of the newest sampled preprints)
-
-**Generative Design and Graph Neural Network Screening of Novel Bimetallic Alloy Catalysts for the Hydrogen Evolution Reaction** ([2610.41932](https://arxiv.org/abs/2610.41932)), 2 limitation sentences extracted, e.g.:
-
-> The far larger space of novel, as-yetunknown alloys remains largely unexplored.
-
-> Those attempted for Fe13Cu and Fe7Ni5 did not converge within the available computational resources, so these alloys were left for future work.
-
-**Generative discovery of chemical reaction networks** ([2610.38236](https://arxiv.org/abs/2610.38236)), 4 limitation sentences extracted, e.g.:
-
-> Chemical kinetics determines molecular stability, reaction selectivity and the evolution of reacting mixtures, but discovering the underlying reaction networks remains challenging.
-
-> Such routes remain unresolved because quenching is assigned by rules rather than calculated explicitly.
-
-> Carina currently lacks an implicit-solvent treatment, and thermochemical accuracy has not been a primary focus.
-
-> Depth: parent–product connectivity. * Recovered-R stereochemistry differs beyond reﬂection, or remains unresolved. † P6: s007 is shown; expansion used the s786 diastereomer.
-
 
 ## 4. Inter-Domain Cross-Pollination
 
@@ -320,6 +283,6 @@ Sentences from sampled abstracts that contain open-problem, bottleneck or limita
 1. Sampling: 9 sub-theme queries x (5 most relevant + 3 most recent) via the arXiv API, deduplicated.
 2. Volume telemetry: arXiv `totalResults` per query x 4 time windows; concept singles, pairs and their union.
 3. Coverage = observed pair count / size of the smaller literature; lift = observed / (count_a x count_b / union count).
-4. Limitation mining: regex over abstracts (and the full text of the 2 newest PDFs) for open-problem language.
-5. Interpretation layer: `frontier_knowledge.py`, printed next to each data check. Verdicts are mechanical.
+4. Limitation mining: regex over abstracts for open-problem language.
+5. Verdicts are computed mechanically from the counts; interpretation is analyst judgment.
 Limitations: keyword search misses synonyms; arXiv is not the whole literature (chemistry especially); the 2024-26 window ends at the crawl date; counts measure attention, not progress.

@@ -1,6 +1,6 @@
 # GLOBAL FRONTIER BREAKTHROUGHS: Master Executive Report
 
-*Generated 2026-11-04. Corpus: 275 sampled preprints across 4 domains and 36 sub-themes, plus 356 arXiv-wide volume queries (growth curves, 112 concept intersections, 16 cross-domain bridges). Domain dossiers: [climate-materials](../domains/climate-materials/landscape.md), [computing](../domains/computing/landscape.md), [physical-ai](../domains/physical-ai/landscape.md), [hardware-security](../domains/hardware-security/landscape.md). Graph: [`macro_research_graph.json`](../archive/macro_research_graph.json).*
+*Generated 2026-11-04. Corpus: 275 sampled preprints across 4 domains and 36 sub-themes, plus 356 arXiv-wide volume queries (growth curves, 112 concept intersections, 16 cross-domain bridges). Domain dossiers: [climate-materials](../domains/climate-materials/landscape.md), [computing](../domains/computing/landscape.md), [physical-ai](../domains/physical-ai/landscape.md), [hardware-security](../domains/hardware-security/landscape.md).*
 
 ## 1. Bottom line
 
@@ -198,11 +198,11 @@ A *challenged* gap does not mean the gap is false. It means the topic pair is al
 
 ## 9. Method and limitations
 
-The generating pipeline is retired; see [`archive/PIPELINE.md`](../archive/PIPELINE.md). Volume counts come from arXiv keyword search and measure attention, not truth. Synonyms are missed, chemistry is under-indexed, and the 2024-26 window is partial. The climate white-space bonus is partly inflated by that chemistry under-indexing, so read the climate ranking as 'confirmed neglected on the physical-science and computational side'. Feasibility and impact scores are expert judgments made explicit so they can be argued with.
+Volume counts come from arXiv keyword search and measure attention, not truth. Synonyms are missed, chemistry is under-indexed, and the 2024-26 window is partial. The climate white-space bonus is partly inflated by that chemistry under-indexing, so read the climate ranking as 'confirmed neglected on the physical-science and computational side'. Feasibility and impact scores are expert judgments made explicit so they can be argued with.
 
-## 10. Physical-sciences extension (deep_physics_frontier.py)
+## 10. Physical-sciences extension
 
-*Added 2026-11-05. Five physical-sciences domains mapped across OpenAlex, Crossref and arXiv (430 relevant papers). Dossiers in [`domains/energy-systems/`](../domains/energy-systems/) and [`analog-photonic-pde-solvers`](../domains/computing/paths/analog-photonic-pde-solvers/dossier.md). Graph: `data/master_physics_graph.json`.*
+*Added 2026-11-05. Five physical-sciences domains mapped across OpenAlex, Crossref and arXiv (430 relevant papers). Dossiers in [`domains/energy-systems/`](../domains/energy-systems/) and [`analog-photonic-pde-solvers`](../domains/computing/paths/analog-photonic-pde-solvers/dossier.md).*
 
 Ranking is by **viability-gap score** (0-5): how rarely each domain's abstracts report long-duration, system-efficiency and reliability metrics. A high score means the deployment-deciding numbers are mostly missing, so a measurement programme there has the most new information to add.
 

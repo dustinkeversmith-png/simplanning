@@ -1,6 +1,6 @@
 # Fluoropolymer-Free Radiative Cooling: Deep Edge-Case Dossier
 
-*Generated 2026-11-05 by `deep_edge_dossier.py`. Corpus: 174 relevant papers (from 202 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: measured 86, both 39, simulation 18, unspecified 31.*
+*Generated 2026-11-05. Corpus: 174 relevant papers (from 202 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: measured 86, both 39, simulation 18, unspecified 31.*
 
 ## 1. The catalog claim under test
 
@@ -70,79 +70,7 @@ Reflectance and emissivity are measured fresh, in the lab, on small coupons. Coo
 
 PDMS/siloxanes are a natural fluorine-free, UV-stable matrix, but cyclic siloxanes (D4/D5/D6) are themselves under EU REACH restriction, so residual-cyclics specifications must be part of any 'compliant' claim.
 
-## 5. Full-text reading (open-access PDFs, PyMuPDF)
-
-**Full Daytime Sub-ambient Radiative Cooling in Commercial-like Paints with High Figure of Merit** (2020, 357 citations, full-text evidence type: both)
-
-> Our paint shows the highest solar reflectance of 95.5% among paints and a high skywindow emissivity of 0.94.
-
-> Field tests show cooling power exceeding 37 W/m2 and lower surface temperature more than 1.7˚C below ambient at noon.
-
-> This is enabled by several innovative approaches: CaCO3 nanoparticle fillers to minimizes the absorption in the ultraviolet band; a high particle concentration with a broad particle size distribution to enable efficient broadband reflection of the sunlight.
-
-*Stated limitation:* "Although highly desired, full daytime sub-ambient radiative cooling in commercial-like single-layer particlematrix paints is yet to be achieved."
-
-**Optical wood with switchable solar transmittance for all-round thermal management** (2023, 53 citations, full-text evidence type: both)
-
-> After delignification, the OW 2 shows a high solar reflectance (94.9%) in the visible and high broadband emissivity (0.93) in the infrared region (2.5–25 μm).
-
-> The switchable OW exhibits efficient radiative cooling to 4.5 °C below ambient temperature in summer (cooling power 81.4 W m-2), and daylight heating to 5.6 °C above the temperature of natural wood in winter (heating power 229.5 W m-2), suggesting its promising role as a low-cost and sustainable solution to all-season thermal management applications.
-
-> Daytime radiative cooling has recently emerged as passive source of cooling power using outer space as a cold sink by dumping thermal radiation through the transparent atmospheric window (8 3 13 µm) [6,7], driving a broad effort worldwide to model and develop new materials with high solar reflectance and thermal emissivity [5,8–17].
-
-*Stated limitation:* "Despite recent progress demonstrated with passively cooling polymer coatings, however, it remains challenging to combine also a passive heat gain mechanism into a single substrate for all-round thermal management."
-
-**Remarkable Daytime Sub-ambient Radiative Cooling in BaSO4 Nanoparticle Films and Paints** (2020, None citations, full-text evidence type: both)
-
-> BaSO4 has a high electron bandgap for low solar absorptance and phonon resonance at 9 µm for high sky window emissivity.
-
-> With an appropriate particle size and a broad particle size distribution, BaSO4 nanoparticle film reaches an ultra-high solar reflectance of 97.6% and high sky window emissivity of 0.96.
-
-> During field tests, BaSO4 film stays more than 4.5°C below ambient temperature or achieves average cooling power of 117 W/m2.
-
-*Stated limitation:* "However, these approaches are limited in one or more aspects such as complicated structure, involvement of metallic layer, and large thickness, preventing them from many applications."
-
-**Radiative cooling of colored paint based on Fe3+ doped Y2Ce2O7** (2021, None citations, full-text evidence type: both)
-
-> With a bandgap at 375.7 nm, the prepared Y2Ce2O7 shows a high solar reflectance of 91%, while with lattice strain and distortion of various bonds (e.g., Y-O, Ce-O), it also shows a high emittance of 0.96 in MIR band.
-
-> More attracting, the aesthetics performance of Y2Ce2O7 can be modified by doping Fe3+ ions to change its color from ivory white to light yellow or red with high NIR reflection and MIR emission, indicating that the Y2Ce2-xFexO7 shows a better cooling performance than a common paint with a similar color.
-
-> A classic DPRC material consists of a bottom opaque metallic layer (e.g., Al or Ag) [9, 11, 12, 20, 21], which can reflect incident sunlight, and a rest top structure which shows a high emittance in the atmospheric transparency window and doesn’t absorb sunlight as well.
-
-*Stated limitation:* "In these researches however, a definite nanofabrication process is required usually [10, 22]."
-
-**Design of radiative cooling paint coating and insights into its sub-ambient cooling behaviour** (2024, None citations, full-text evidence type: both)
-
-> The resulting paint exhibits a high solar reflectivity of 88.2 % (more than 94% in visible and NIR) and an emissivity of 92.4 %.
-
-> Materials such as TiO2 [13], SiO2 [7], CaCO3 [8], BaSO4 [9], ZrO2 [10], and Al2O3 [12], have been used to achieve high solar reflection.
-
-> A high pigment volume concentration in a paint increases the cost and the consequent decrease in polymer (binder) concentration also negatively affects the paint properties viz. its stress/strain tolerance, water resistivity, durability[14].
-
-*Stated limitation:* "Outdoor testing demonstrates a maximum reduction of 7.9 ◦C in the internal temperature of an RC paint-coated aluminium (Al) box compared to a bare Al box but in contrast to other studies, no sub-ambient cooling have been observed."
-
-
-## 6. Limitation and contradiction sentences from abstracts
-
-- (2026, [doi:10.1021/acsami.6c18411](https://doi.org/10.1021/acsami.6c18411)) "However, the inherent porosity of polymeric cooling materials renders them highly flammable, which facilitates rapid flame spread and poses severe safety hazards in practical applications."
-- (2026, [doi:10.1021/acsami.6c14868](https://doi.org/10.1021/acsami.6c14868)) "Passive radiative cooling (PRC) materials require efficient solar scattering, high thermal emissivity, and mechanical compliance, yet constructing hierarchical pore-interface architectures that simultaneously enhance particle scattering, interface scattering, and flexibility within a single polymer system remains challenging."
-- (2026, [doi:10.3390/buildings16214242](https://doi.org/10.3390/buildings16214242)) "Switchable albedo radiative cooling roofs may mitigate this seasonal trade-off by switching between cooling and heating states."
-- (2026, [doi:10.3390/buildings16214242](https://doi.org/10.3390/buildings16214242)) "However, their annual building energy effects across different climates remain insufficiently quantified."
-- (2026, [doi:10.1002/adma.75417](https://doi.org/10.1002/adma.75417)) "Fabrication of PRC materials with intrinsic extensibility/dimensional stability and efficient healability that can adapt to irregular shapes with prolonged lifetime remains a significant challenge."
-- (2026, [doi:10.1021/acsami.6c15726](https://doi.org/10.1021/acsami.6c15726)) "Existing anti-glare or radiative cooling coatings typically either reduce visible transmittance or fail to combine high haze with high infrared emissivity."
-- (2026, [doi:10.1021/acsami.6c17750](https://doi.org/10.1021/acsami.6c17750)) "However, traditional PSLC films suffer from issues such as weak mechanical strength, difficulty in simultaneously optimizing electro-optical performance and mechanical properties, and insufficient near-infrared light shielding ability."
-- (2026, [doi:10.1038/s41377-026-02485-1](https://doi.org/10.1038/s41377-026-02485-1)) "However, high operating temperatures, driven by Joule heating and solar radiation, critically limit the ampacity of overhead transmission lines, particularly under extreme climate conditions."
-- (2026, [doi:10.1680/jgrma.26.00089](https://doi.org/10.1680/jgrma.26.00089)) "The goal is to optimize the trade-offs between daylight preservation, investment cost, and cooling energy reduction considering air pollution effects on received solar irradiance."
-- (2026, [doi:10.1002/admi.70686](https://doi.org/10.1002/admi.70686)) "
- 
- Persistent Luminescent (PersL) materials have found applications in several fields; their integration into passive daytime radiative cooling systems remains largely unexplored."
-- (2026, [doi:10.1002/appl.70213](https://doi.org/10.1002/appl.70213)) "NePCM systems demonstrate improved thermal response and faster energy exchange; however, trade‐offs in reduced latent heat storage capacity, long‐term stability, and cost are evident."
-- (2026, [doi:10.1039/d6mh01470d](https://doi.org/10.1039/d6mh01470d)) "However, concurrent changes in filler composition and structure complicate this relationship."
-- (2026, [doi:10.1002/smll.76156](https://doi.org/10.1002/smll.76156)) "Adaptive thermal regulation across diurnal and seasonal cycles remains a critical challenge for energy-efficient buildings."
-- (2026, [doi:10.3390/polym18202591](https://doi.org/10.3390/polym18202591)) "Developing high-performance passive radiative cooling coatings (PRCC) with high thermal conductivity for fast heat dissipation from self-heating objects remains a significant challenge."
-
-## 7. Saturated depth gaps vs. genuinely neglected opportunities
+## 5. Saturated depth gaps vs. genuinely neglected opportunities
 
 - **Saturated:** initial optics. In this run's corpus, fluorinated and fluorine-free materials have near-identical median optics (R_solar 0.963 vs. 0.950; emissivity 0.92 vs. 0.95), and fluorine-free cellulose, ceramic and silica systems all reach R_solar ~0.99. Another formulation with 0.5 points more reflectance is incremental.
 - **Where fluoropolymers actually lead:** durability *claims*. 50% of fluorinated-material abstracts discuss weathering/durability vs. 29% of fluorine-free ones. The real substitution barrier is demonstrated lifetime, not optics, which is why protocol A targets 2,000 h + 24-month data.
@@ -150,7 +78,7 @@ PDMS/siloxanes are a natural fluorine-free, UV-stable matrix, but cyclic siloxan
 - **Neglected:** regulatory compliance as a design constraint (total-F verification, PFAS-restriction-aware material selection), humid-tropics performance, and benign end of life.
 - **Reframe:** the opportunity is not 'biodegradable cooler' (a self-contradiction outdoors) but 'mineral/siloxane cooler with verified F < 50 mg/kg and 3-year field data'.
 
-## 8. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### A-H1
 - **Hypothesis:** Mineral-dominated porous coatings (BaSO4, Al2O3 or hBN at >=60 vol% in a silicone or acrylic binder) match P(VdF-HFP) on initial optics (R_solar >= 0.95, eps_8-13 >= 0.92) AND on accelerated weathering (dR_solar <= 2% abs after 2,000 h xenon arc).

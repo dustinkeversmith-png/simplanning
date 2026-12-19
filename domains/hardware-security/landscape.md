@@ -1,6 +1,6 @@
 # Edge Defense & Physical Hardware Security: Macro-Landscape Dossier
 
-*Generated 2026-11-04 by `compile_frontier_synthesis.py` from `data/raw/security_papers.json` and arXiv volume telemetry. Sample: **65 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
+*Generated 2026-11-04 from arXiv sampling and volume telemetry. Sample: **65 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
 
 ## 0. Executive framing
 
@@ -121,40 +121,6 @@ These pairs were not hand-picked. They are the concept combinations with the low
 | `riscv` x `anomaly_detection` | 5 | 860 | 0.58% | 0.02 |
 | `neuromorphic` x `anomaly_detection` | 73 | 9764 | 0.75% | 0.02 |
 | `side_channel` x `formal_verification` | 12 | 1511 | 0.79% | 0.12 |
-
-### 3.2 Verbatim limitation signals from the literature
-
-Sentences from sampled abstracts that contain open-problem, bottleneck or limitation language (the most recent first, at most two per sub-theme):
-
-- (2026, `tinyml_anomaly_edge`, [2604.08581](https://arxiv.org/abs/2604.08581)) "Future work includes extending the framework to incorporate additional lightweight models and multi-device learning scenarios."
-- (2026, `riscv_fault_injection`, [2608.30435](https://arxiv.org/abs/2608.30435)) "To address the fundamental trade-off between monitoring granularity and area cost, we introduce three designs at decreasing monitoring granularity: Phase-Level Track-ing (PLT), which provides cycle-accurate fault localization across individual protocol phases; Channel-Level Tracking (CLT), which coalesces per-phase monitors into channel-level supervision; and ID-Level Tracking (ILT), which achieves sub-linear area scaling by monitoring only per-ID transaction boundaries."
-- (2026, `riscv_fault_injection`, [2610.07820](https://arxiv.org/abs/2610.07820)) "The results demonstrate a practical acceleration-security tradeoff for RBLWE on off-the-shelf microcontrollers and reusable architecture-aware techniques for lightweight post-quantum implementations."
-- (2025, `accelerator_side_channels`, [2501.14512](https://arxiv.org/abs/2501.14512)) "In addition, for the first time, we provide side-channel analysis on edge Large Language Model (LLM) implementations on the Raspberry Pi 5, showing that EM side channel leaks interaction data, and different LLM tokens can be distinguishable from the EM traces."
-- (2024, `tinyml_anomaly_edge`, [2403.05106](https://arxiv.org/abs/2403.05106)) "Whilst previous work in this area has yielded the capabilities of on-device inferencing and training, there has yet to be an investigation into optimising the management of such capabilities using machine learning approaches, such as Reinforcement Learning (RL), to improve the deployment battery life of such systems."
-- (2021, `fault_countermeasures`, [2103.12436](https://arxiv.org/abs/2103.12436)) "In our future work we plan to evaluate different methods of metal fillers placement, to select an effective one and to integrate it as additional design rules into automated design flows."
-
-### 3.3 Full-text probes (PyMuPDF parse of the newest sampled preprints)
-
-**Anomaly Detection on Resource-Constrained Devices with Reservoir Computing** ([2611.04835](https://arxiv.org/abs/2611.04835)), 5 limitation sentences extracted, e.g.:
-
-> By defining target detection performance and measuring computational efficiency, the benchmark supports the evaluation of trade-offs between accuracy and deployment cost.
-
-> However, its detection performance, computational cost, and memory footprint have not been evaluated on widely used TinyML benchmarks nor demonstrated in resource-constrained deployments.
-
-> The receiver operating characteristic curve characterizes the tradeoff between the true positive rate and false positive rate over all possible detection thresholds [33], while AUC summarizes this curve as a single scalar value.
-
-> MDRS could therefore be trained on the device after installation and updated continuously during operation, e.g., to adapt to an individual machine or to slow changes in its normal behavior; we leave this to future work.
-
-**Q-BWE: Quantum Chaos-Informed Speech Bandwidth Extension** ([2611.02250](https://arxiv.org/abs/2611.02250)), 8 limitation sentences extracted, e.g.:
-
-> Contribution: For the first time, we show that joined interactions among chaotic and other nonlinear features can be modeled with a single Quantum– Chaos Discriminator (QCD) with minimum computational overhead.
-
-> Raised Cosine mask W(f) Residual prediction ΔM Mout Conv1D = 1D convolution Layer Norm = Layer Normalization Raised Cosine Mask Mx FFN = Feed Forward network Figure 1: Overall Q-BWE architecture with FiLM conditioning and raised cosine mask and QCD. first time, we design raised-cosine mask, which is combined with residual prediction to control where the generator may modify the input.
-
-> This may be viewed as a deterministic exploitation–exploration trade-off.
-
-> This trade-off cautions against treating one aggregate score as channel robustness.
-
 
 ## 4. Inter-Domain Cross-Pollination
 
@@ -300,6 +266,6 @@ Sentences from sampled abstracts that contain open-problem, bottleneck or limita
 1. Sampling: 9 sub-theme queries x (5 most relevant + 3 most recent) via the arXiv API, deduplicated.
 2. Volume telemetry: arXiv `totalResults` per query x 4 time windows; concept singles, pairs and their union.
 3. Coverage = observed pair count / size of the smaller literature; lift = observed / (count_a x count_b / union count).
-4. Limitation mining: regex over abstracts (and the full text of the 2 newest PDFs) for open-problem language.
-5. Interpretation layer: `frontier_knowledge.py`, printed next to each data check. Verdicts are mechanical.
+4. Limitation mining: regex over abstracts for open-problem language.
+5. Verdicts are computed mechanically from the counts; interpretation is analyst judgment.
 Limitations: keyword search misses synonyms; arXiv is not the whole literature (chemistry especially); the 2024-26 window ends at the crawl date; counts measure attention, not progress.

@@ -1,6 +1,6 @@
 # Physical AI & Real-Time Cyber-Physical Systems: Macro-Landscape Dossier
 
-*Generated 2026-11-04 by `compile_frontier_synthesis.py` from `data/raw/physical_ai_papers.json` and arXiv volume telemetry. Sample: **72 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
+*Generated 2026-11-04 from arXiv sampling and volume telemetry. Sample: **72 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
 
 ## 0. Executive framing
 
@@ -121,37 +121,6 @@ These pairs were not hand-picked. They are the concept combinations with the low
 | `spiking` x `world_model` | 8 | 4552 | 0.18% | 0.01 |
 | `learned_sim` x `foundation_robot` | 6 | 2604 | 0.23% | 0.08 |
 | `formal_verification` x `foundation_robot` | 6 | 2321 | 0.26% | 0.09 |
-
-### 3.2 Verbatim limitation signals from the literature
-
-Sentences from sampled abstracts that contain open-problem, bottleneck or limitation language (the most recent first, at most two per sub-theme):
-
-- (2026, `realtime_multimodal_fusion`, [2602.00152](https://arxiv.org/abs/2602.00152)) "These results demonstrate that HPPI-Net achieves a favorable accuracy-efficiency trade-off and provides explainable predictions, establishing a practical solution for wearable, industrial, and smart home HAR on memory-constrained edge platforms."
-- (2026, `neural_physics_simulators`, [2603.00104](https://arxiv.org/abs/2603.00104)) "To address these bottlenecks, we propose an automatic RF filter circuit design tool using neural simulator and reinforcement learning."
-- (2026, `vision_language_action`, [2603.13782](https://arxiv.org/abs/2603.13782)) "However, they are fundamentally hindered by visual-reasoning hallucinations that lead to trajectory deviations."
-- (2026, `realtime_multimodal_fusion`, [2609.14036](https://arxiv.org/abs/2609.14036)) "Future work includes asynchronous sensor fusion, commercial cold chain deployment, alternative model architectures, and causal analysis."
-- (2026, `neural_physics_simulators`, [2611.00692](https://arxiv.org/abs/2611.00692)) "Text-Only Alignment for Speech Understanding (TASU) alleviates this bottleneck by training cross-modal alignment from simulated CTC posteriors without paired audio, but prior work has been limited to English, leaving open whether text-driven alignment can scale to the multilingual setting where data sparsity and cross-lingual phonetic interference amplify the difficulty of learning a shared alignment interface."
-- (2026, `event_based_sensing`, [2611.01558](https://arxiv.org/abs/2611.01558)) "We then design a cross-modal bottleneck fusion module to further fuse bimodal features."
-- (2026, `event_based_sensing`, [2611.03465](https://arxiv.org/abs/2611.03465)) "Conventional frame cameras face a trade-off between temporal resolution and dynamic range, while event cameras provide complementary high-speed brightness-change measurements over a wide illumination range."
-- (2026, `sim_to_real`, [2611.03937](https://arxiv.org/abs/2611.03937)) "However, this capability remains underexplored in vision-language models and world models."
-- (2026, `sim_to_real`, [2611.04027](https://arxiv.org/abs/2611.04027)) "However, its real-world application is hindered by the difficulty of collecting causal data, especially in human-populated environments where training takes time, while users expect immediate operation."
-- (2024, `differentiable_physics`, [2404.02887](https://arxiv.org/abs/2404.02887)) "To the best of our knowledge, this represents the first successful sim-to-real transfer of a legged locomotion policy learned entirely within a differentiable simulator, establishing the feasibility of using differentiable simulation for real-world locomotion control."
-- (2024, `deterministic_inference_wcet`, [2406.11437](https://arxiv.org/abs/2406.11437)) "While these methodologies have demonstrated effectiveness in classification tasks, their efficacy in regression applications, such as execution time prediction from source code, remains underexplored."
-- (2024, `differentiable_physics`, [2407.05560](https://arxiv.org/abs/2407.05560)) "To achieve this, a number of design decisions need to be considered representing trade-offs in versatility, computational speed, and accuracy of the gradients obtained."
-- (2020, `safe_learning_control`, [2011.04112](https://arxiv.org/abs/2011.04112)) "Motivated by the lack of systematic tools to obtain safe control laws for hybrid systems, we propose an optimization-based framework for learning certifiably safe control laws from data."
-
-### 3.3 Full-text probes (PyMuPDF parse of the newest sampled preprints)
-
-**PolicyIK: High-Precision Inverse Kinematics for Robot Arms with Reinforcement Learning** ([2611.05372](https://arxiv.org/abs/2611.05372)), 2 limitation sentences extracted, e.g.:
-
-> An episode succeeds the first time LIBERO’s success predicate holds at an action boundary, and it fails if the fingers pass into the table.
-
-> N inverted-bottleneck residual blocks follow, each expanding to width 4d and projecting back to d, with batch normalization before each ReLU.
-
-**Should the Action Expert Train the VLM? Action-Token Supervision and Gradient Routing in Mixture-of-Transformer VLAs** ([2611.05249](https://arxiv.org/abs/2611.05249)), 1 limitation sentences extracted, e.g.:
-
-> Differences in training history and the VLM training mixture may contribute to the performance gap between our concurrent insulated model with FAST and the released checkpoint.
-
 
 ## 4. Inter-Domain Cross-Pollination
 
@@ -309,6 +278,6 @@ Sentences from sampled abstracts that contain open-problem, bottleneck or limita
 1. Sampling: 9 sub-theme queries x (5 most relevant + 3 most recent) via the arXiv API, deduplicated.
 2. Volume telemetry: arXiv `totalResults` per query x 4 time windows; concept singles, pairs and their union.
 3. Coverage = observed pair count / size of the smaller literature; lift = observed / (count_a x count_b / union count).
-4. Limitation mining: regex over abstracts (and the full text of the 2 newest PDFs) for open-problem language.
-5. Interpretation layer: `frontier_knowledge.py`, printed next to each data check. Verdicts are mechanical.
+4. Limitation mining: regex over abstracts for open-problem language.
+5. Verdicts are computed mechanically from the counts; interpretation is analyst judgment.
 Limitations: keyword search misses synonyms; arXiv is not the whole literature (chemistry especially); the 2024-26 window ends at the crawl date; counts measure attention, not progress.

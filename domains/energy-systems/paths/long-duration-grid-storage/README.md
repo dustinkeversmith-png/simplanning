@@ -33,11 +33,12 @@ Can iron-based multi-day storage hold its charge over weeks of rest, and can hyd
 
 ## Files
 
-- [`dossier.md`](dossier.md): evidence, verdicts, prior art, limitations, hypotheses (§8 holds the protocol)
+- [`dossier.md`](dossier.md): evidence, verdicts, prior art, hypotheses
+- [`protocol.md`](protocol.md): experiment plan, rig, kill criteria
 - `notes.md`: add a running log here once work starts (see `templates/path/notes.md`)
 
 ## Expand this path
 
-- Add a hypothesis: append `### <ID>-H<n>` to `dossier.md` §7/§8 and a row to [`TRACKER.md`](../../../../TRACKER.md)
+- Add a hypothesis: append `### <ID>-H<n>` to the "Falsifiable hypotheses" section of `dossier.md` and a row to [`TRACKER.md`](../../../../TRACKER.md)
 - Spin off a sub-question: `scripts/new.sh path energy-systems <new-slug> "Title"`
 - Turn it into a project or company: `scripts/new.sh venture <slug> "Title"`

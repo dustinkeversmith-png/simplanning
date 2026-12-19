@@ -1,6 +1,6 @@
 # Ultra-Wide-Bandgap Power Semiconductors: Triad-Tension Dossier
 
-*Generated 2026-11-05 by `deep_physics_frontier.py`. Corpus: 85 relevant papers (sources: semantic_scholar 65, arxiv 20). Evidence types: measured 42, unspecified 21, both 16, simulation 6.*
+*Generated 2026-11-05. Corpus: 85 relevant papers (sources: semantic_scholar 65, arxiv 20). Evidence types: measured 42, unspecified 21, both 16, simulation 6.*
 
 ## 1. The triad
 
@@ -57,23 +57,7 @@ Record breakdown numbers come from small devices. Defect density limits large-ar
 
 Hydrogen-terminated diamond relies on surface adsorbates, which raises long-term stability questions.
 
-## 6. Author-stated limitations (abstracts, newest first)
-
-- (2026, [doi](https://doi.org/10.1063/5.0353838)) "Constructing p-type nickel oxide (NiO)/n-type gallium oxide (Ga2O3) heterojunction diodes (HJDs) represents a promising strategy to enhance the performance of beta-phase Ga2O3 power diodes, yet their poor electrical and thermal stability remains a critical bottleneck that limits practical applications."
-- (2026, [doi](https://doi.org/10.1116/6.0005829)) "However, the effectiveness of the Pt layer has not been systematically established through a direct comparison of Ti/Pt/Au and Ti/Au electrodes."
-- (2026, [doi](https://doi.org/10.1116/6.0005829)) "At T ≥ 500 °C, however, the Ti/Pt/Au and Ti/Au electrodes exhibited distinctly different behaviors."
-- (2026, [doi](https://doi.org/10.1021/acsaelm.6c01860)) "Although enhanced ON-state drain current was achieved, the breakdown voltage decreased from 850 to 641 V, highlighting the trade-off between current-driving capability and breakdown voltage."
-- (2026, [doi](https://doi.org/10.1063/5.0344720)) "In β-Ga2O3 MOS-type trench diodes, electro-thermal performance is strongly limited by poor trench-sidewall interface quality induced by anisotropic dry etching."
-- (2026, [doi](https://doi.org/10.1063/5.0344720)) "However, the orientation-dependent impact of interface states on device reliability and the underlying physical mechanisms remain unclear."
-- (2026, [doi](https://doi.org/10.1021/acs.cgd.6c00857)) "
- β-Ga2O3 is a promising ultrawide-bandgap semiconductor for high-power electronics; however, the realization of thick, low-defect drift layers at high growth rates remains challenging."
-- (2026, [doi](https://doi.org/10.9734/air/2026/v27i61750)) "However, translating material- and interface-level thermal improvements into reliable device and converter performance remains challenging because of differences in operating conditions and electro-thermal constraints."
-- (2026, [doi](https://doi.org/10.1063/5.0353883)) "However, their response to proton irradiation and the associated degradation mechanisms remain insufficiently understood."
-- (2026, [doi](https://doi.org/10.1063/5.0350758)) "Soft x-ray tomography has been used in tokamaks for decades to interrogate a wide variety of phenomena; however, the standard silicon diodes coupled with beryllium filters will not be able to survive the high heat and neutron fluxes present in burning plasma devices like SPARC."
-- (2026, [doi](https://doi.org/10.1063/5.0352250)) "However, high-quality AlN epitaxy on large-area sapphire substrates remains challenging due to high dislocation density, residual stress, and doping-induced strain in conventional metal-organic chemical vapor deposition (MOCVD)."
-- (2026, [arXiv:2603.26958](https://arxiv.org/abs/2603.26958)) "Gallium oxide is an ultra-wide bandgap semiconductor with exceptional properties for power electronics and UV-C optoelectronics, but its behavior under illumination remains poorly understood."
-
-## 7. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### UWBG-H1
 - **Hypothesis:** Ga2O3 MOSFETs on bonded Ga2O3-on-SiC or diamond composite substrates sustain at least 2x the continuous current density of bulk-substrate devices at the same junction temperature.
@@ -82,24 +66,6 @@ Hydrogen-terminated diamond relies on surface adsorbates, which raises long-term
 ### UWBG-H2
 - **Hypothesis:** NiO/Ga2O3 heterojunction diodes show less than 10% leakage-current increase after 1,000 h high-temperature reverse bias (HTRB) at 80% rated voltage, 150 C.
 - **Falsified if:** Leakage increase above 50% or catastrophic failure in more than 10% of devices.
-
-## 8. Protocol
-
-**Objective.** Measure thermal and reliability limits of UWBG power devices at practical current densities.
-
-**Rig.**
-- Device sets on bulk vs. composite substrates
-- Thermoreflectance or Raman thermography for junction temperature
-- HTRB and power-cycling stations
-- Curve tracer for breakdown and leakage
-
-**Metrics.** Junction-to-case thermal resistance; Continuous current at fixed Tj; Leakage drift over HTRB; Power-cycling lifetime
-
-**Kill criteria.**
-- Thermal improvement < 1.3x
-- Leakage increase > 50% in HTRB
-
-**Timeline / cost.** 9-12 months with device access, ~$150-300k.
 
 ## Appendix: most-cited papers in corpus
 

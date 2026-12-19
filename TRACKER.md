@@ -12,13 +12,13 @@
 | [fluorine-free-radiative-cooling](domains/climate-materials/paths/fluorine-free-radiative-cooling/) | climate-materials | protocol-ready | CLM-1 | 2,000 h xenon-arc race: 4 F-free coatings vs. P(VdF-HFP) | 4 mo, ~$60-120k |
 | [pfas-mass-balance-mineralization](domains/climate-materials/paths/pfas-mass-balance-mineralization/) | climate-materials | protocol-ready | CLM-2 | TFA under HALT, sealed-headspace FTIR for CHF3, four-compartment F balance | 6-9 mo, ~$150-250k |
 | [memristive-ising-optimization](domains/computing/paths/memristive-ising-optimization/) | computing | protocol-ready | CMP-2 (partial) | Hamiltonian fidelity + TTS99 on G-set (N ≥ 800) vs. GPU parallel tempering | 12-18 mo |
-| [analog-photonic-pde-solvers](domains/computing/paths/analog-photonic-pde-solvers/) | computing | protocol-ready | n/a | Photonic preconditioner on 2D Poisson, wall-plug energy included | see dossier §8 |
+| [analog-photonic-pde-solvers](domains/computing/paths/analog-photonic-pde-solvers/) | computing | protocol-ready | n/a | Photonic preconditioner on 2D Poisson, wall-plug energy included | see protocol.md |
 | [deterministic-control-stacks](domains/physical-ai/paths/deterministic-control-stacks/) | physical-ai | protocol-ready | PAI-3 | Heavy-tailed delay injection between VLA and MPC/CBF loop, 10⁴ episodes | 6-9 mo, ~$80-150k + 1-2 FTE |
 | [pqc-riscv-leakage](domains/hardware-security/paths/pqc-riscv-leakage/) | hardware-security | protocol-ready | SEC-1 | TVLA at 10⁶ traces on masked ML-KEM, two RISC-V silicon targets | 9-12 mo |
-| [supercritical-geothermal-materials](domains/energy-systems/paths/supercritical-geothermal-materials/) | energy-systems | protocol-ready | n/a | Alloy coupons: real-brine vs. DI supercritical water at 400 °C / 25 MPa | see dossier §8 |
-| [long-duration-grid-storage](domains/energy-systems/paths/long-duration-grid-storage/) | energy-systems | protocol-ready | n/a | 12-week rest self-discharge + GC HER tracking on iron anodes | see dossier §8 |
-| [mhd-liquid-metal-transport](domains/energy-systems/paths/mhd-liquid-metal-transport/) | energy-systems | protocol-ready | n/a | Annular induction pump on liquid-tin loop at 600 °C | see dossier §8 |
-| [uwbg-power-semiconductors](domains/energy-systems/paths/uwbg-power-semiconductors/) | energy-systems | protocol-ready | n/a | Ga2O3 on composite substrates: current density at fixed Tj; 1,000 h HTRB | see dossier §8 |
+| [supercritical-geothermal-materials](domains/energy-systems/paths/supercritical-geothermal-materials/) | energy-systems | protocol-ready | n/a | Alloy coupons: real-brine vs. DI supercritical water at 400 °C / 25 MPa | see protocol.md |
+| [long-duration-grid-storage](domains/energy-systems/paths/long-duration-grid-storage/) | energy-systems | protocol-ready | n/a | 12-week rest self-discharge + GC HER tracking on iron anodes | see protocol.md |
+| [mhd-liquid-metal-transport](domains/energy-systems/paths/mhd-liquid-metal-transport/) | energy-systems | protocol-ready | n/a | Annular induction pump on liquid-tin loop at 600 °C | see protocol.md |
+| [uwbg-power-semiconductors](domains/energy-systems/paths/uwbg-power-semiconductors/) | energy-systems | protocol-ready | n/a | Ga2O3 on composite substrates: current density at fixed Tj; 1,000 h HTRB | see protocol.md |
 
 ## Hypotheses
 

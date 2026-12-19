@@ -1,6 +1,6 @@
 # Analog Photonic PDE Solvers: Triad-Tension Dossier
 
-*Generated 2026-11-05 by `deep_physics_frontier.py`. Corpus: 76 relevant papers (sources: semantic_scholar 57, arxiv 19). Evidence types: unspecified 14, simulation 16, both 26, measured 20.*
+*Generated 2026-11-05. Corpus: 76 relevant papers (sources: semantic_scholar 57, arxiv 19). Evidence types: unspecified 14, simulation 16, both 26, measured 20.*
 
 ## 1. The triad
 
@@ -56,22 +56,7 @@ Effective precision of a few bits limits use to preconditioners or initial guess
 
 Light-speed propagation is meaningless if DAC/ADC and laser wall-plug power dominate.
 
-## 6. Author-stated limitations (abstracts, newest first)
-
-- (2026, [OpenAlex](s2:c24db199c8cea8309f8df494e5de57876272fa04)) "However, it has remained unclear which problems such passive structures can represent, and at what cost, once encoding, precision, conditioning and readout are accounted for."
-- (2026, [doi](https://doi.org/10.1088/1361-651x/aeb95b)) "Capturing all the relevant physics, however, is nontrivial."
-- (2026, [doi](https://doi.org/10.3390/math14203669)) "Traditional analytical and numerical methods, however, faced high computational costs, cumbersome derivations, limited accuracy, and poor generality."
-- (2026, [doi](https://doi.org/10.1117/12.3112401)) "Closing that gap, however, runs into a second obstacle that receives less attention than the shortage itself."
-- (2026, [OpenAlex](s2:edc14fe1bb493c813bfeb8742ce582913868060f)) "We quantify this trade-off with the asymptotic count-based information rate, which prices dark counts and dead time in one unit and is attained by an optimally weighted moment estimator."
-- (2026, [OpenAlex](s2:edc14fe1bb493c813bfeb8742ce582913868060f)) "At one known flux, however, the calibrated static splitter beats the MZI tree by 0.14-2.7 dB, and the penalty tends to twice the excess loss when dark counts dominate."
-- (2026, [OpenAlex](s2:b67709f6f1079717773508ac98af76e1ce5dacaf)) "However, the lack of validated calibration protocols limits its universality and potential."
-- (2026, [OpenAlex](s2:cb5d1561da913564c905a715a4040788e7da0106)) "Existing phase-shifter technologies face inherent trade-offs among power consumption, operating speed, modulation efficiency, optical loss, and thermal crosstalk, making it challenging to realize high-performance, large-scale programmable photonic circuits."
-- (2026, [OpenAlex](s2:ba3b770d52c8e3dd1970cfd93e2012e999456381)) "However, harnessing this interference requires more than generating single photons, as they must remain mutually indistinguishable: a fragile condition that is hard to maintain within the technically demanding framework of a space mission, which includes a rocket launch, strong thermal drifts, and radiation."
-- (2026, [OpenAlex](s2:31190ba328b7034b287b613b9ff109cb24593833)) "However, most on-chip polarization controllers still rely on traditional blind-search methods, whereas analytical optical-computing approaches remain insufficiently explored, particularly with respect to calibration and endless polarization control."
-- (2026, [doi](https://doi.org/10.1364/josaa.608366)) "However, PCM weights mainly rely on absorption-based transmittance modulation, which is intrinsically more suitable for non-negative weights."
-- (2026, [arXiv:2602.08269](https://arxiv.org/abs/2602.08269)) "However, their application has been hindered by the low analog accuracy due to the electro-optic distortion, material nonlinearities, and signal-to-noise ratios."
-
-## 7. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### PDE-H1
 - **Hypothesis:** A photonic linear solver used as a preconditioner inside a digital iterative solver reduces iteration count by more than 3x for a 2D Poisson problem, with total energy below the digital-only baseline when laser wall-plug and conversion energy are included.
@@ -80,23 +65,6 @@ Light-speed propagation is meaningless if DAC/ADC and laser wall-plug power domi
 ### PDE-H2
 - **Hypothesis:** Closed-loop optical feedback calibration holds effective solver precision above 6 bits over 8 hours under +/-2 C ambient swings without per-iteration digital recalibration.
 - **Falsified if:** Precision drops below 4 bits within 1 hour under the same conditions.
-
-## 8. Protocol
-
-**Objective.** Measure whether photonic solvers improve end-to-end energy and time-to-accuracy for PDE workloads.
-
-**Rig.**
-- Programmable silicon-photonic MZI mesh with thermo-optic phase shifters and on-chip monitor photodiodes
-- Temperature-controlled stage with deliberate ambient swing
-- GPU baseline running a conjugate-gradient/multigrid solver with NVML power logging
-
-**Metrics.** Effective bits vs. time; Iteration count to target residual; Total energy including laser wall-plug and conversion; Wall-clock time-to-solution
-
-**Kill criteria.**
-- No energy advantage at matched residual
-- Precision below 4 bits after 1 hour
-
-**Timeline / cost.** 9-12 months with an existing mesh, ~$150-300k.
 
 ## Appendix: most-cited papers in corpus
 

@@ -1,6 +1,6 @@
 # PQC on RISC-V: Physical Leakage & Countermeasures: Deep Edge-Case Dossier
 
-*Generated 2026-11-05 by `deep_edge_dossier.py`. Corpus: 238 relevant papers (from 242 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: measured 79, unspecified 106, both 31, simulation 22.*
+*Generated 2026-11-05. Corpus: 238 relevant papers (from 242 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: measured 79, unspecified 106, both 31, simulation 22.*
 
 ## 1. The catalog claim under test
 
@@ -66,84 +66,14 @@ Most masked-PQC attack and defence work targets Cortex-M4 (the pqm4 ecosystem). 
 
 The catalog's '<10,000 traces' figure is checked against the trace counts extracted from attack abstracts in Section 2. Profiled single- and few-trace attacks exist, so for unprotected or weakly masked code the bound is loose, not tight.
 
-## 5. Full-text reading (open-access PDFs, PyMuPDF)
-
-**Sapphire: A Configurable Crypto-Processor for Post-Quantum Lattice-based Protocols** (2019, 262 citations, full-text evidence type: both)
-
-> Eﬃcient sampling, with a SHA-3-based PRNG, provides two orders of magnitude energy savings; a single-port RAM-based number theoretic transform memory architecture is proposed, which provides 124k-gate area savings; while a low-power modular arithmetic unit accelerates polynomial computations.
-
-> Sapphire can be programmed with custom instructions for polynomial arithmetic and sampling, and it is coupled with a low-power RISC-V micro-processor to demonstrate NIST Round 2 lattice-based CCA-secure key encapsulation and signature protocols Frodo, NewHope, qTESLA, CRYSTALS-Kyber and CRYSTALS-Dilithium, achieving up to an order of magnitude improvement in performance and energyeﬃciency compared to state-of-the-art hardware implementations.
-
-> Most of the hardware implementations focus on FPGA demonstration in order to support reconﬁgurability of lattice parameters, which is especially important for a fast evolving ﬁeld like arXiv:1910.07557v2 [cs.CR] 25 Oct 2019 2 Sapphire: A Conﬁgurable Lattice Crypto-Processor lattice-based cryptography, while existing ASIC implementations either lack conﬁgurability or have power and area overheads.
-
-*Stated limitation:* "However, high computational complexity of these algorithms makes it challenging to implement lattice-based protocols on low-power embedded devices."
-
-**MaskedNet: The First Hardware Inference Engine Aiming Power Side-Channel Protection** (2019, 110 citations, full-text evidence type: both)
-
-> On a SAKURA-X FPGA board, experiments show that the ﬁrst-order DPA attacks on the unprotected implementation can succeed with only 200 traces and our protection respectively increases the latency and area-cost by 2.8× and 2.3×.
-
-> Green plot is the correlation trace for the correct 4-bit weight guess, which crosses the 99.99% conﬁdence threshold revealing the signiﬁcant leak.
-
-> Fig. 1 shows that at the exact time instant where the targeted computation occurs, a signiﬁcant information leakage exists between the power measurements and the correct key guess.
-
-*Stated limitation:* "Expanding side-channel analysis to Machine Learning Model extraction, however, is largely unexplored."
-
-**Signature Correction Attack on Dilithium Signature Scheme** (2022, 49 citations, full-text evidence type: measured)
-
-> Indeed, in recent years, numerous side-channel attacks e.g. [18], [19], [20], [21], [22], [23], [24], [25], [26], [27], [28], [29] and fault attacks e.g. [30], [31], [32], [33], [34], [35], [36], [37], [5], [38] have been demonstrated by the research community on PQC schemes.
-
-> The exception is the recently introduced fault attack named QuantumHammer [30] which exploits the faulty signatures to recover secret key bits.
-
-> In this work, we are the ﬁrst to demonstrate a fault attack on the randomized version of Dilithium in Round 3, which is also applicable to the deterministic version.
-
-*Stated limitation:* "However, QuantumHammer works only on LUOV, a multivariate signature scheme eliminated in Round 3."
-
-**An Improved Two-Step Attack on Lattice-Based Cryptography: A Case Study of Kyber** (2024, 11 citations, full-text evidence type: both)
-
-> We deploy the reference implementations of Kyber-512, -768, and -1024 on an ARM Cortex-M4 target board and successfully recover s in approximately 9 ∼10 minutes with at most 15 power traces, using a Xeon Gold 6342-equipped machine for the attack.
-
-> In 2020, Ravi et al. [4] used plaintext-checking (PC) oracle-based SCAs to recover the secret key of Kyber-512 with 2560 power traces according to the vulnerabilities in Fujisaki-Okamoto (FO) transform for the first time.
-
-> The work in [6] deals with imperfect PC oracle SCAs by using the CPA attack twice to recover 60% secret key of Kyber-512 at the cost of about 1619 power traces, but there are still 40% error coefficients.
-
-*Stated limitation:* "In contrast, Kendall’s tau is a non-parametric measure of association that quantifies the degree of concordance between the rankings of two variables, indicating whether their values are consistently ranked together [10]."
-
-**MAMBO-V: Dynamic Side-Channel Leakage Analysis on RISC-V** (2023, 8 citations, full-text evidence type: both)
-
-> Keywords: RISC-V· Side-channel attacks · Dynamic binary instrumentation · Software security. 1 Introduction Executing workloads in cloud environments with shared hardware resources is becoming more and more important, promising great flexibility and scalability.
-
-> However, the new compiler backends and different instruction set of RISC–V may re-introduce leakage previously fixed at source level [3,10].
-
-> In addition, there is ongoing work on assemblylevel implementations of cryptographic primitives, which are carefully optimized to fully utilize the underlying hardware to achieve best performance [44], but may have subtle leakages.
-
-*Stated limitation:* "From a security viewpoint, however, this trend comes with a number of challenges, as shown by manifold examples of attacks that exploit microarchitectural side-channels in cloud systems [21,53,22]. arXiv:2305.00584v2 [cs.CR] 27 Sep 2023 2 J."
-
-
-## 6. Limitation and contradiction sentences from abstracts
-
-- (2026, [doi:10.1145/3847162.3849710](https://doi.org/10.1145/3847162.3849710)) "However, side-channel analysis, which exploits analog leakage from electronic devices, has already broken several implementations."
-- (2026, [doi:10.1145/3847162.3849236](https://doi.org/10.1145/3847162.3849236)) "In recent years, neural networks have become the default tool for this task, yet it remains unclear whether such complex models are actually necessary."
-- (2026, [doi:10.1145/3847162.3849233](https://doi.org/10.1145/3847162.3849233)) "Compiler optimizations affect the binary code executed by cryptographic software, yet their impact on side-channel leakage remains poorly understood."
-- (2026, [doi:10.1145/3847162.3849233](https://doi.org/10.1145/3847162.3849233)) "Prior work has been limited to comparing optimization levels (e.g., -01, -02, and -03), leaving the security implications of individual optimization flags largely unexplored."
-- (2026, [doi:10.62056/a6ksa66bm](https://doi.org/10.62056/a6ksa66bm)) "Hardware architectures like FPGAs successfully mitigate the severe performance bottlenecks of HQC software deployments."
-- (2026, [doi:10.62056/a6ksa66bm](https://doi.org/10.62056/a6ksa66bm)) "However, their physical security remains largely unexplored."
-- (2026, [doi:10.3389/fcomp.2026.1869476](https://doi.org/10.3389/fcomp.2026.1869476)) "However, these new algorithms are susceptible to physical attacks, such as side-channel attacks, and current testing infrastructures to assess their resistance to physical attacks typically sacrifice quality for run time to cope with the high computational costs."
-- (2026, [arXiv:2610.07820](https://arxiv.org/abs/2610.07820)) "The results demonstrate a practical acceleration-security tradeoff for RBLWE on off-the-shelf microcontrollers and reusable architecture-aware techniques for lightweight post-quantum implementations."
-- (2026, [doi:10.55248/gengpi.07.0926.3110](https://doi.org/10.55248/gengpi.07.0926.3110)) "However, transitioning PQC algorithms to resource-constrained IoT edge devices introduces severe hardware overheads in energy consumption, memory footprint, operational latency, and vulnerability to Physical Side-Channel Attacks (SCA) and Fault Injection Attacks (FIA)."
-- (2026, [arXiv:2609.28226](https://arxiv.org/abs/2609.28226)) "Cryptanalytic settings, however, often come with additional probabilistic advice over the candidate space."
-- (2026, [doi:10.1186/s42400-026-00653-9](https://doi.org/10.1186/s42400-026-00653-9)) "However, the side-channel security of this decoding scheme has not been adequately studied in the latest BIKE reference implementation."
-- (2026, [doi:10.46586/tches.v2026.i4.890-916](https://doi.org/10.46586/tches.v2026.i4.890-916)) "However, the Karatsuba polynomial multiplication in the latest HQC specifications has not been thoroughly analyzed."
-- (2026, [doi:10.46586/tches.v2026.i4.549-574](https://doi.org/10.46586/tches.v2026.i4.549-574)) "In particular, several papers have looked into masking FrodoKEM, and, like for various other lattice-based cryptosystems, identified the Gaussian sampling operation as a major bottleneck."
-- (2026, [doi:10.46586/tches.v2026.i4.549-574](https://doi.org/10.46586/tches.v2026.i4.549-574)) "Eid et al. also choose the Kogge–Stone adder as the basis for their comparison circuit.In this paper, we provide an extensive analysis of the choices and trade-offs involved in masked CDT-based sampling, and propose several optimizations that further improve upon these previous works by a considerable margin."
-
-## 7. Saturated depth gaps vs. genuinely neglected opportunities
+## 5. Saturated depth gaps vs. genuinely neglected opportunities
 
 - **Saturated:** attacks on unprotected or first-order-masked Kyber on Cortex-M4, and DL profiled attacks on public datasets.
 - **Depth gap:** masking-proof vs. micro-architecture mismatch is known and tools exist (Coco, PROLEAD), but they have not scaled to full ML-KEM/ML-DSA.
 - **Neglected:** RISC-V *silicon* (not FPGA) leakage characterisation for PQC, combined SCA+FI on masked RISC-V code, and quantified hiding-vs-DL-alignment trade-offs.
 - **Reframe:** 'decoupled by design' should mean netlist-verified masking. Clock randomisation is a cost multiplier, not a guarantee.
 
-## 8. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### D-H1
 - **Hypothesis:** A first-order masked ML-KEM decapsulation that passes a probing-model verifier but has NOT been verified at netlist level shows first-order TVLA leakage (|t| > 4.5) within 10^5 traces on real RISC-V silicon, caused by register-overwrite and forwarding transitions.

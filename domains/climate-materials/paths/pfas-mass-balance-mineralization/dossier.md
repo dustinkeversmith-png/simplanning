@@ -1,6 +1,6 @@
 # Closed Mass-Balance PFAS Mineralization: Deep Edge-Case Dossier
 
-*Generated 2026-11-05 by `deep_edge_dossier.py`. Corpus: 181 relevant papers (from 199 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 11 journal-wide volume probes. Evidence types: measured 56, unspecified 95, both 14, simulation 16.*
+*Generated 2026-11-05. Corpus: 181 relevant papers (from 199 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 11 journal-wide volume probes. Evidence types: measured 56, unspecified 95, both 14, simulation 16.*
 
 ## 1. The catalog claim under test
 
@@ -80,74 +80,14 @@ Fluoride (IC) + residual organofluorine (19F NMR/CIC) + gas (FTIR/GC-MS) + wall/
 
 Destruction of long chains generates short chains, and TFA is the terminal, most mobile and most widespread product, yet it is rarely the *starting* substrate (Section 2, short-chain-as-target share).
 
-## 5. Full-text reading (open-access PDFs, PyMuPDF)
-
-> Coverage note: open-access full text for PFAS treatment chemistry is scarce (most of it sits in paywalled ACS/Elsevier journals), so some of the PDFs read here are adjacent rather than central. Rely on the abstract-level statistics above for this case.
-
-**Electrochemical degradation of per- and polyfluoroalkyl substances (PFAS) using low-cost graphene sponge electrodes.** (2022, 124 citations, full-text evidence type: both)
-
-> Yet, the recovery of fluoride was 74-87% relative to the electrooxidized fraction, suggesting that once the degradation of the PFAS is initiated, the C-F bond cleavage is very efficient.
-
-> The nearly stoichiometric sulfate recoveries obtained for perfluoroalkyl sulfonates (91%-98%) relative to the electrooxidized fraction demonstrated an efficient cleavage of the sulfonate head-group.
-
-> Advanced oxidation processes based on ozone or hydroxyl radical (•OH) (e.g., UV/H2O2, Fenton-based processes) are ineffective in the defluorination of PFASs (Nzeribe et al., 2019).
-
-*Stated limitation:* "However, all above-mentioned commercial anode materials produce free chlorine in the presence of chloride, which reacts rapidly with the organic matter to form persistent chlorinated organic by-products (Radjenovic & Sedlak, 2015)."
-
-**Formation of Stoichiometric CsF$_n$ Compounds** (2014, None citations, full-text evidence type: both)
-
-> Indeed, we found CsF2 and CsF4 can be stable at intermediate pressure ranges.
-
-*Stated limitation:* "However, Miao suggested CsF2 and CsF4 might adopt structures similar to those of XeF2 and XeF4, with the valence state of Cs being +2 and +4."
-
-**Unraveling the PFAS helix: A statistical approach** (2026, None citations, full-text evidence type: both)
-
-> This proposed “linearization-facilitated degradation” mechanism is supported by converging computational and experimental evidence across several contexts17-22, including surface-mediated reactions where substrates such as electrochemical anodes or zerovalent metals act as electron donors; however, direct experimental confirmation of the transient radical-anion intermediate remains an open challenge.
-
-> The monotonic chain-length helicity gradient is instead recovered by PH PC1 (panel c). (c) Persistent-homology principal component space (PH PC1 vs.
-
-> Solid-state 19F MAS NMR of perfluoroalkanoic-acid assemblies34 and studies of interfacial ordering of perfluorinated acids36 are likewise consistent with an ordered helical perfluoroalkyl conformation.
-
-*Stated limitation:* "However, this focus on bond energetics often overlooks a more subtle, yet equally critical, determinant of reactivity: the three-dimensional conformation of PFAS."
-
-**Reactive molecular dynamics approach to PFAS plasma oxidation in water** (2025, None citations, full-text evidence type: both)
-
-> It is worth noting that identifying CF4 as a relatively rare degradation product demonstrates the utility of our method for detecting reactions with a relatively low probability, allowing us to provide a more complete picture of the final and intermediate products that appear during the degradation reaction. 6 Figure 3: Evolution of the average number of molecules of certain species at the beginning of the simulation.
-
-*Stated limitation:* "However, numerous studies on their health impact classify them as potentially carcinogenic [2] and reprotoxic [3]."
-
-**Ultrasensitive Electrochemical Sensor for Perfluorooctanoic Acid Detection Using Two-dimensional Aluminium Quasicrystal** (2025, None citations, full-text evidence type: both)
-
-> To prepare the ink, a solution of polyvinylidene fluoride (PVDF) of 10mg/ml concentration in acetone solvent was prepared beforehand, which acts as a binder here.
-
-*Stated limitation:* "In contrast, the bare GCE exhibited oxidation and reduction currents of 8.65 µA and -5.68 µA, respectively, with a ΔEp of 0.172 V."
-
-
-## 6. Limitation and contradiction sentences from abstracts
-
-- (2026, [doi:10.1021/jacs.6c14844](https://doi.org/10.1021/jacs.6c14844)) "However, whether TFA can degrade naturally in the environment remains unresolved."
-- (2026, [doi:10.1016/j.jhazmat.2026.144089](https://doi.org/10.1016/j.jhazmat.2026.144089)) "However, to date, no studies have explicitly evaluated PFAS degradation during the pyrolysis of sewage sludge."
-- (2026, [doi:10.1016/j.jhazmat.2026.144089](https://doi.org/10.1016/j.jhazmat.2026.144089)) "In contrast, no newly enriched intermediate compounds were observed in CaO-treated samples, probably owing to the increased stabilization of fluorinated species within the solid matrix."
-- (2026, [doi:10.1038/s42004-026-02254-6](https://doi.org/10.1038/s42004-026-02254-6)) "Yet near-complete defluorination of structurally diverse PFAS, particularly short-chain compounds, under mild conditions remains challenging."
-- (2026, [doi:10.1002/masy.70510](https://doi.org/10.1002/masy.70510)) "However, short‐chain PFAS cleanup, machine learning‐assisted process optimization, and hybrid system field deployment show promise."
-- (2026, [doi:10.3389/fceng.2026.1957125](https://doi.org/10.3389/fceng.2026.1957125)) "The framework organizes established engineering and life-cycle methods into a sequence of decisions: demonstrate treatment performance, account for the complete process, verify recovery and evaluate the remaining trade-offs."
-- (2026, [doi:10.1016/j.jhazmat.2026.143877](https://doi.org/10.1016/j.jhazmat.2026.143877)) "Microbial degradation offers a promising remediation strategy but is limited by the scarcity and low efficiency of known degraders."
-- (2026, [doi:10.53941/eprri.2026.100007](https://doi.org/10.53941/eprri.2026.100007)) "In contrast, NaH, KOH, and BN systems showed comparatively lower fluoride mineralization despite moderate PFAS degradation, indicating kinetic limitations and incomplete defluorination under short milling durations."
-- (2026, [doi:10.1021/acs.est.6c12980](https://doi.org/10.1021/acs.est.6c12980)) "While existing separation (e.g., adsorption, filtration) and degradation (e.g., photochemical, electrochemical, thermal) technologies can achieve partial PFAS removal, limitations such as high energy demand, poor cost-efficiency, and harsh operating conditions hinder their in situ application."
-- (2026, [doi:10.1038/s41467-026-78192-7](https://doi.org/10.1038/s41467-026-78192-7)) "However, current reduction or oxidation methods generally achieve only partial degradation of PFAS, producing chain-shortened intermediates that are often more recalcitrant and thus resulting in limited defluorination efficiency."
-- (2026, [doi:10.1016/j.watres.2026.127074](https://doi.org/10.1016/j.watres.2026.127074)) "However, its high recalcitrance makes it difficult to be effectively eliminated during water treatment."
-- (2026, [doi:10.1016/j.jhazmat.2026.144005](https://doi.org/10.1016/j.jhazmat.2026.144005)) "However, comparison of destructive processes remains challenging because defluorination performance and energy demand are not consistently integrated within a common evaluation framework."
-- (2026, [doi:10.1016/j.watres.2026.127142](https://doi.org/10.1016/j.watres.2026.127142)) "In contrast, CO2•- may preferentially participate in PFAS degradation through radical addition reactions."
-- (2026, [doi:10.1021/acsestwater.6c00506](https://doi.org/10.1021/acsestwater.6c00506)) "However, adding chelating agents significantly improved degradation rates."
-
-## 7. Saturated depth gaps vs. genuinely neglected opportunities
+## 5. Saturated depth gaps vs. genuinely neglected opportunities
 
 - **Saturated:** long-chain (PFOA/PFOS) parent-decay studies across every advanced oxidation/reduction route.
 - **Depth gap:** defluorination is increasingly reported, but four-compartment fluorine balances (aqueous F-, organic F, gas, solids/walls) remain rare.
 - **Neglected:** TFA/PFPrA as starting substrates, fluoroform (CHF3) as the volatile product of TFA decarboxylation, and corrosion data for alkaline/HF supercritical service.
 - **Reframe:** HALT-type chemistry already achieves high long-chain defluorination. The open, decisive question is the fate of CF3- at high pH (C-H1).
 
-## 8. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### C-H1
 - **Hypothesis:** Under HALT conditions (>=2 M NaOH, 300-350 C), TFA and PFPrA defluorinate to >=95% F- with <1% of F as CHF3/CF4, because hydroxide hydrolysis of the CF3- intermediate outcompetes protonation at high pH.

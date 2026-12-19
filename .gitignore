@@ -1,35 +1,19 @@
-# Secrets & local configs
+# Secrets
 .env
-mcp_chrome_cdp/.env
 *.key
 *.pem
 
-# Virtual environments & toolchains
-.venv/
-**/.venv/
-/sim_env/
-/tools/
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
 
-# Simulation outputs, large datasets & binaries
+# Large binaries: link to them instead of committing
 *.zip
 *.tar.gz
 *.7z
-*.exe
-*.msi
-*.parquet
-*.arrow
 *.h5
 *.hdf5
-*.pkml
-*.db
-*.sqlite
-
-# Python & IDE caches
-__pycache__/
-**/__pycache__/
-*.py[cod]
-.vscode/
-.pytest_cache/
-research-orchestrator/data/
-data/
-mcp_chrome_cdp/
+*.parquet

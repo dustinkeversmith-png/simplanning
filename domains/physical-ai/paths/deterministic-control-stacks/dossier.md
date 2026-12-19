@@ -1,6 +1,6 @@
 # Deterministic Physical AI Control Stacks: Deep Edge-Case Dossier
 
-*Generated 2026-11-05 by `deep_edge_dossier.py`. Corpus: 220 relevant papers (from 271 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: both 59, measured 53, unspecified 58, simulation 50.*
+*Generated 2026-11-05. Corpus: 220 relevant papers (from 271 retrieved; Semantic Scholar most-cited + most-recent, plus arXiv), 5 open-access full texts read, 9 journal-wide volume probes. Evidence types: both 59, measured 53, unspecified 58, simulation 50.*
 
 ## 1. The catalog claim under test
 
@@ -69,84 +69,14 @@ If the deterministic inner loop (MPC/CBF on a real-time core) owns actuation, VL
 
 A low-order surrogate fast enough for 1 kHz control may not capture contact-rich dynamics. Safety then depends on the surrogate's validity region, which needs runtime monitoring (model-mismatch detector) or a conservative CBF margin.
 
-## 5. Full-text reading (open-access PDFs, PyMuPDF)
-
-**Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better** (2025, 188 citations, full-text evidence type: both)
-
-> Consequently, the robotics community has developed architectures that are particularly well-suited to the demands of real-time continuous control [54, 11, 45, 55, 7, 32, 6, 8, 25, 22].
-
-> As a result, modern autoregressive VLAs typically run at control frequencies lower than 2Hz [37], making them impractical for many high-frequency tasks.
-
-> In cases where flow-matching is used for action prediction the loss is LFLOW-VLA(θ) = ED,τ,ω h ∥ω −a1:H −f a(aτ,ω 1:H)∥2 i . (3) 4 4 Problems with standard VLA recipes In Fig. 2, we visualize problems with current recipes for training VLAs.
-
-*Stated limitation:* "However, the constraints of real-time control are often at odds with the design of VLMs: the most powerful VLMs have tens or hundreds of billions of parameters, presenting an obstacle to real-time inference, and operate on discrete tokens rather than the continuous-valued outputs that are required for controlling robots."
-
-**VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching** (2025, 118 citations, full-text evidence type: both)
-
-> Extensive experiments on two simulation platforms (LIBERO and SIMPLER) and a real-world robotic system demonstrate that VLA-Cache achieves up to 1.7× speedup in CUDA latency and a 15% increase in control frequency, with negligible loss on task success rate.
-
-> In ∗Corresponding author. 39th Conference on Neural Information Processing Systems (NeurIPS 2025). arXiv:2502.02175v2 [cs.RO] 21 Oct 2025 this paper, we step into the nature of VLA robotic manipulation that is intrinsically different from the VLM models.
-
-> These two mechanisms together enable substantial reduction in decoding overhead, especially in large-scale language decoders (e.g., LLaMA [15], Gemma [16]), which typically dominate the compute cost in VLA systems.
-
-*Stated limitation:* "However, their substantial computational cost poses a challenge for real-time robotic control, where rapid decision-making is essential."
-
-**Training-Time Action Conditioning for Efficient Real-Time Chunking** (2025, 104 citations, full-text evidence type: both)
-
-> The most closely related prior work is real-time chunking (RTC; [5]), which introduces an asynchronous execution framework that serves as a foundation for this work.
-
-> Training-time RTC performs better than inferencetime RTC at inference delays of 2 or higher.
-
-> We find that trainingtime RTC outperforms inference-time RTC at inference delays of 2 and higher — with the gap significantly widening as the delay increases.
-
-*Stated limitation:* "However, this inpainting method introduces computational overhead that increases inference latency."
-
-**CogVLA: Cognition-Aligned Vision-Language-Action Model via Instruction-Driven Routing & Sparsification** (2025, 94 citations, full-text evidence type: both)
-
-> Existing sparsification strategies—such as Mixture-of-Depths, layer skipping, and early exit—fall short by neglecting the semantic coupling across vision-language-action modalities, ∗Corresponding author 39th Conference on Neural Information Processing Systems (NeurIPS 2025). arXiv:2508.21046v3 [cs.CV] 27 May 2026 and focusing narrowly on intra-LLM computation while overlooking end-to-end coherence from perception to control.
-
-> For each timestep i ∈0, . . . , K −1, the atomic action vector ai ∈RD is produced token-by-token, with each token a(k) i conditioned on the preceding tokens and previously actions: ai = [a(1) i , a(2) i , · · · , a(D) i ]⊤, a(k) i = fAR([X, {aτ}τ<i, a(1:k−1) i ]) (2) This decoding necessitates K ×D forward passes, introducing latency from token-level dependencies. 3 Figure 2: Overview of CogVLA Framework.
-
-> Given the dual-aggregation tokens and the corresponding task instruction at transformer layer l, denoted as Zl and tl respectively, LLM-FiLM performs a semantic-aware modulation as follows: fFP(Zl, tl) = Prune((1 + γLLM(tl)) ⊙Zl) + βLLM(tl)) Zl+1 = FFN(Self-Att(fFP(·))) + Zl (13) where γLLM(·) and βLLM(·) denote instruction-conditioned scaling and shifting functions, respectively, both implemented as lightweight MLPs.
-
-*Stated limitation:* "As shown in Fig.(b) and Fig.(d), existing compression methods retain irrelevant inputs and fail to focus on instructionrelevant targets ."
-
-**Vision-Language-Action (VLA) Models: Concepts, Progress, Applications and Challenges** (2025, 94 citations, full-text evidence type: both)
-
-> Introduction Before Vision-Language-Action (VLA) models were developed, progress in robotics and artificial intelligence happened mostly in separate domains: vision systems that could acquire, interpret and recognize images [55, 87, 176], language systems that could understand and generate text [213, 177], and action systems that could control movement [60].
-
-> These isolated systems worked well on their own, but struggled to work together and generalize to novel scenarios or adapt to the complexity and unpredictability of real-world challenges [57, 22].
-
-> Meanwhile, action-based systems in robotics, relying heavily on hand-crafted policies or reinforcement learning [158], enabled specific behaviors like object manipulation but demanded painstaking engineering and failed to generalize beyond specifically designed scenarios [153].
-
-*Stated limitation:* "Integrated perception, language, and action enable adaptive, generalizable embodied intelligence. els (LLMs), revolutionized text-based understanding and generation [28]; however, they remained restricted to processing arXiv:2505.04769v2 [cs.CV] 29 Jan 2026 language without the capability to perceive or reason about the physical world [98] (“Ripe apples in orchard” in Figure 1 exemplifies this limitation)."
-
-
-## 6. Limitation and contradiction sentences from abstracts
-
-- (2026, [arXiv:2602.06949](https://arxiv.org/abs/2602.06949)) "However, modeling these world dynamics, especially for dexterous robotics tasks, poses significant challenges due to limited data coverage and scarce action labels."
-- (2026, [arXiv:2605.02881](https://arxiv.org/abs/2605.02881)) "Frontier models are closed, open-weight alternatives are tied to expensive hardware, reasoning-augmented policies pay prohibitive latency for their grounding, and fine-tuned success rates remain below the threshold for dependable use."
-- (2026, [arXiv:2604.26694](https://arxiv.org/abs/2604.26694)) "We propose X-WAM, a Unified 4D World Model that unifies real-time robotic action execution and high-fidelity 4D world synthesis (video + 3D reconstruction) in a single framework, addressing the critical limitations of prior unified world models (e.g., UWM) that only model 2D pixel-space and fail to balance action efficiency and world modeling quality."
-- (2026, [arXiv:2611.04522](https://arxiv.org/abs/2611.04522)) "Vision-Language-Action (VLA) models have achieved promising performance for generalized robotic manipulation, yet their reliance on expensive real-robot data remains a fundamental bottleneck."
-- (2026, [arXiv:2611.04522](https://arxiv.org/abs/2611.04522)) "However, existing methods extract latent action representations that are entangled with scene-specific noise, diluting the transferred knowledge."
-- (2026, [arXiv:2611.05376](https://arxiv.org/abs/2611.05376)) "Yet people still forget what they once knew, miss what they are not looking at, fail to find the right words, and face hard choices without the benefit of their own history, because the machine that could help stands outside the situation."
-- (2026, [arXiv:2611.04492](https://arxiv.org/abs/2611.04492)) "However, many action-conditioned world models predict future observations in 2D image or video space without explicitly modeling the underlying 3D scene, making spatial consistency across viewpoints and over long-horizon interactions challenging."
-- (2026, [arXiv:2611.04391](https://arxiv.org/abs/2611.04391)) "Across real-world tasks, H2RB substantially improves object transfer performance from 8.0 to 51.8 and enables skill transfer to score 62.7, in settings where co-train baselines totally fail to transfer human-demonstrated skills."
-- (2026, [arXiv:2611.03103](https://arxiv.org/abs/2611.03103)) "While inference latency can affect task success in a constantly evolving physical world, the relationship between latency and task success rate remains poorly understood."
-- (2026, [doi:10.1109/MCI.2026.3713292](https://doi.org/10.1109/MCI.2026.3713292)) "We find that high-dimensional sequential operations inside the synchronous control loop appear to be a key bottleneck within the surveyed models, potentially limiting real-time performance."
-- (2026, [doi:10.1109/MCI.2026.3713292](https://doi.org/10.1109/MCI.2026.3713292)) "Our systematic comparison provides actionable deployment guidelines for robotics practitioners navigating the efficiency-expressiveness trade-off."
-- (2026, [doi:10.1109/LRA.2026.3739025](https://doi.org/10.1109/LRA.2026.3739025)) "However, existing force-aware VLA models frequently exhibit limited capability in precise force tracking and rapid successive adjustments."
-- (2026, [doi:10.1109/TCSI.2026.3732698](https://doi.org/10.1109/TCSI.2026.3732698)) "Vision-language-action (VLA) models have shown strong potential for robotic manipulation, yet deploying their diffusion-based action experts on edge platforms remains challenging due to the high inference latency, the overhead of real-time chunking (RTC), and the large memory footprint of model parameters and intermediate activations."
-- (2026, [arXiv:2611.00455](https://arxiv.org/abs/2611.00455)) "However, existing tactile manipulation studies are often developed and evaluated within specific task settings, making it difficult to systematically compare how tactile information contributes under different interaction conditions."
-
-## 7. Saturated depth gaps vs. genuinely neglected opportunities
+## 5. Saturated depth gaps vs. genuinely neglected opportunities
 
 - **Saturated:** VLA capability scaling, and mean-latency speed-ups (quantisation, action chunking, speculative decoding).
 - **Depth gap:** hierarchical/dual-rate architectures are increasingly common, but their timing claims are average-case.
 - **Neglected:** tail-latency measurement on embedded SoCs under interference, pWCET validation for DNN pipelines, and runtime assurance wrapped around foundation-model policies.
 - **Reframe:** keep the VLA out of the hard real-time loop and certify the interface (staleness tolerance), not the network.
 
-## 8. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### E-H1
 - **Hypothesis:** A three-tier stack (VLA at 2-10 Hz on GPU -> distilled linear/Koopman MPC at 500-1,000 Hz on a real-time core -> CBF filter on a lockstep MCU) keeps zero safety-constraint violations under injected VLA delays up to 500 ms, with task success degraded by less than 15%.

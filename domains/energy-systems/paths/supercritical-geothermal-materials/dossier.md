@@ -1,6 +1,6 @@
 # Supercritical Geothermal & Extreme Subsurface Materials: Triad-Tension Dossier
 
-*Generated 2026-11-05 by `deep_physics_frontier.py`. Corpus: 85 relevant papers (sources: semantic_scholar 79, arxiv 6). Evidence types: unspecified 17, both 21, measured 34, simulation 13.*
+*Generated 2026-11-05. Corpus: 85 relevant papers (sources: semantic_scholar 79, arxiv 6). Evidence types: unspecified 17, both 21, measured 34, simulation 13.*
 
 ## 1. The triad
 
@@ -58,24 +58,7 @@ SiC dies survive 500 C, but die attach, wire bonds and pressure housings often f
 
 Lab exposures are typically 100-1,000 h. Well service needs multi-year life.
 
-## 6. Author-stated limitations (abstracts, newest first)
-
-- (2026, [doi](https://doi.org/10.2118/233916-ms)) "However, special focus is placed on buckling mitigation, comparing different centralization, MEP placement frequencies, and pre-tensioning loads."
-- (2026, [doi](https://doi.org/10.3390/en19194666)) "Their feasibility, however, depends on a connected flow system that survives extreme temperature, pressure, stress, and fluid chemistry."
-- (2026, [doi](https://doi.org/10.4043/36965-ms)) "Conventional geothermal resources are limited by specific geological requirements, while next-generation geothermal systems offer broader applicability."
-- (2026, [doi](https://doi.org/10.5006/c2026-00018)) "However, as operations move into harsher environments—high pressure, high temperature, and sour service—traditional coatings face limitations such as thermal degradation, blistering, and gas-induced failure."
-- (2026, [doi](https://doi.org/10.1155/er/4942636)) "However, for green hydrogen to become an economically viable and commercial option, its production cost must target at or below A$2/kgH
- 2
- , a threshold that has not been achieved at either pilot or industrial scales."
-- (2026, [doi](https://doi.org/10.1109/TDMR.2026.3707557)) "However, its DC output level initially increases and then decreases with temperature."
-- (2026, [doi](https://doi.org/10.1149/ma2026-01522489mtgabs)) "Despite these advances, packaging and interconnect technologies remain the primary bottlenecks to deployment."
-- (2026, [doi](https://doi.org/10.1109/ITECEATS66641.2026.11592931)) "Currently, power density in power electronics is heavily bottlenecked by heat removal capability."
-- (2026, [doi](https://doi.org/10.1038/s41378-026-01214-3)) "However, traditional silicon (Si)-based pressure sensors are limited by material properties, and the performance degrades due to PN junction leakage current and mechanical deformation."
-- (2026, [doi](https://doi.org/10.1038/s41378-026-01214-3)) "These properties make SiC a promising substrate material for overcoming the bottleneck in high-temperature pressure sensing."
-- (2026, [doi](https://doi.org/10.1109/TED.2025.3639009)) "However, such applications require more rigorous device reliability, which still lacks of comprehensive investigation and an in-depth understanding of device degradation and failure mechanisms."
-- (2026, [doi](https://doi.org/10.1109/TED.2025.3639009)) "However, <inline-formula> <tex-math notation="LaTeX">$200~^{\circ }$ </tex-math></inline-formula>C and 650 V/500 h is found to be the critical stress condition, where device failure is observed."
-
-## 7. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### GEO-H1
 - **Hypothesis:** Corrosion rate of candidate alloys (HEA, Ni-superalloy, Ti grade) in synthetic acidic chloride/H2S brine at 400 C / 25 MPa is at least 5x higher than in deionised supercritical water.
@@ -84,23 +67,6 @@ Lab exposures are typically 100-1,000 h. Well service needs multi-year life.
 ### GEO-H2
 - **Hypothesis:** A SiC JFET signal-conditioning circuit with high-temperature packaging (sintered-Ag or Au die attach, ceramic hermetic housing) operates continuously for 1,000 h at 400 C with less than 10% gain drift and no active cooling.
 - **Falsified if:** Package-level failure (die attach, bond lift or seal) before 1,000 h, or drift above 25%.
-
-## 8. Protocol
-
-**Objective.** Measure real-brine corrosion and packaged-electronics survival at supercritical geothermal conditions.
-
-**Rig.**
-- Flow-through autoclave (Hastelloy/Ti liner) at 400-450 C, 25-30 MPa, with synthetic brine (NaCl/KCl, pH 3-5, H2S sparged)
-- Weight-loss coupons + electrochemical noise probes, SEM/EDS/XRD post-analysis
-- Packaged SiC JFET test vehicle inside a pressure-rated ceramic housing, with in-situ electrical monitoring
-
-**Metrics.** Corrosion rate (mm/yr); Pit depth distribution; Gain/offset drift vs. time; Time to first package failure
-
-**Kill criteria.**
-- Corrosion > 1 mm/yr for all candidate alloys in brine
-- Package failure < 1,000 h
-
-**Timeline / cost.** 9-12 months, ~$200-400k (autoclave rig and packaging development).
 
 ## Appendix: most-cited papers in corpus
 

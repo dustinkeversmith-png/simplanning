@@ -37,12 +37,12 @@ Can a learned high-level policy (VLA) sit inside a certifiable stack with worst-
 
 ## Files
 
-- [`dossier.md`](dossier.md): evidence, verdicts, prior art, limitations, hypotheses
+- [`dossier.md`](dossier.md): evidence, verdicts, prior art, hypotheses
 - [`protocol.md`](protocol.md): experiment plan, rig, kill criteria
 - `notes.md`: add a running log here once work starts (see `templates/path/notes.md`)
 
 ## Expand this path
 
-- Add a hypothesis: append `### <ID>-H<n>` to `dossier.md` §7/§8 and a row to [`TRACKER.md`](../../../../TRACKER.md)
+- Add a hypothesis: append `### <ID>-H<n>` to the "Falsifiable hypotheses" section of `dossier.md` and a row to [`TRACKER.md`](../../../../TRACKER.md)
 - Spin off a sub-question: `scripts/new.sh path physical-ai <new-slug> "Title"`
 - Turn it into a project or company: `scripts/new.sh venture <slug> "Title"`

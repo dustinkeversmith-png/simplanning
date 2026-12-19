@@ -1,6 +1,6 @@
 # Domain-Native & Non-Von Neumann Computing: Macro-Landscape Dossier
 
-*Generated 2026-11-04 by `compile_frontier_synthesis.py` from `data/raw/computing_papers.json` and arXiv volume telemetry. Sample: **70 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
+*Generated 2026-11-04 from arXiv sampling and volume telemetry. Sample: **70 unique preprints** across 9 sub-themes; 28 concept-pair intersections measured across the full arXiv corpus.*
 
 ## 0. Executive framing
 
@@ -139,49 +139,6 @@ These pairs were not hand-picked. They are the concept combinations with the low
 | `ising` x `photonic_nn` | 5 | 447 | 1.12% | 2.73 |
 | `photonic_nn` x `memristive` | 14 | 1105 | 1.27% | 2.03 |
 | `memristive` x `probabilistic` | 6 | 397 | 1.51% | 2.42 |
-
-### 3.2 Verbatim limitation signals from the literature
-
-Sentences from sampled abstracts that contain open-problem, bottleneck or limitation language (the most recent first, at most two per sub-theme):
-
-- (2026, `photonic_matrix_accel`, [2604.12278](https://arxiv.org/abs/2604.12278)) "LightMat-HP adopts block floating-point (BFP) arithmetic to reduce computational complexity while enabling flexible precision-performance tradeoffs."
-- (2026, `thermodynamic_probabilistic`, [2606.25313](https://arxiv.org/abs/2606.25313)) "Below it, residual energy still decays as a power law but with a reduced exponent, turning parallelism into a quantifiable throughput-accuracy tradeoff."
-- (2026, `thermodynamic_probabilistic`, [2606.25313](https://arxiv.org/abs/2606.25313)) "A theoretical cluster mean-field model reproduces the same behavior, showing that this tradeoff is a universal property of partitioned stochastic dynamics."
-- (2026, `photonic_matrix_accel`, [2610.10404](https://arxiv.org/abs/2610.10404)) "However, inverse-designed devices have been limited by costly and time-consuming fabrication iterations, simulation-reality gaps, and the fixed nature of etched devices."
-- (2026, `reversible_landauer`, [2610.24435](https://arxiv.org/abs/2610.24435)) "Under limited memory and in finite time, however, choosing reversible cleanup over erasure requires additional dissipative operations, creating a semi-reversible energy--memory--time tradeoff."
-- (2026, `reversible_landauer`, [2610.24435](https://arxiv.org/abs/2610.24435)) "We formulate this tradeoff at a fixed operating point of an externally clocked thermally coupled computer, where reversible checkpoint moves and local irreversible erasures have specified effective prices $ε_R$ and $ε_I$."
-- (2026, `ising_machines`, [2610.35245](https://arxiv.org/abs/2610.35245)) "Here, we show that this bottleneck can be overcome by SiC substrates."
-- (2026, `rram_nonidealities`, [2610.39688](https://arxiv.org/abs/2610.39688)) "Hardware-accelerated spiking neural networks (SNNs) implemented on memristive crossbar arrays offer significant gains in energy efficiency, while device variability and analog noise are sometimes assumed to hinder information extraction."
-- (2026, `rram_nonidealities`, [2610.39688](https://arxiv.org/abs/2610.39688)) "However, whether these hardware effects improve, preserve, or degrade privacy after deployment remains largely unexplored."
-- (2026, `analog_in_memory`, [2611.01707](https://arxiv.org/abs/2611.01707)) "Mixed ADC resolution allows IMC modules to choose between high- and low-resolution ADC modes with different energy costs, offering a compelling accuracy-energy trade-off."
-- (2026, `analog_in_memory`, [2611.01707](https://arxiv.org/abs/2611.01707)) "However, selecting ADC resolutions across IMC units while respecting hardware granularity constraints remains challenging."
-- (2025, `physical_neural_networks`, [2509.05420](https://arxiv.org/abs/2509.05420)) "While their computational capabilities were long limited by the linearity of optical materials, nonlinear computations have recently been demonstrated through modified input encoding."
-- (2025, `physical_neural_networks`, [2509.05420](https://arxiv.org/abs/2509.05420)) "Despite this breakthrough, our inability to determine if physical neural networks can learn arbitrary relationships between data -- a key requirement for deep learning known as universality -- hinders further progress."
-- (2021, `neuromorphic_silicon`, [2109.12308](https://arxiv.org/abs/2109.12308)) "Developing intelligent neuromorphic solutions remains a challenging endeavour."
-- (2020, `on_chip_learning`, [2010.04351](https://arxiv.org/abs/2010.04351)) "Long training time hinders the potential of the deep, large-scale Spiking Neural Network (SNN) with the on-chip learning capability to be realized on the embedded systems hardware."
-
-### 3.3 Full-text probes (PyMuPDF parse of the newest sampled preprints)
-
-**Continuous Kinetic Model of Counterion-Mediated Redox Switching in 14-Bit Molecular Memristors for Analog In-Memory Computing** ([2611.02520](https://arxiv.org/abs/2611.02520)), 10 limitation sentences extracted, e.g.:
-
-> However, integrating these nanoscale kinetics into macroscale circuit simulators has remained bottlenecked by derivative discontinuities and solver convergence failures.
-
-> Conventional digital architectures execute these operations with high latency and energy overhead due to the von Neumann bottleneck, where repeated data transfers between memory hierarchies and processing cores substantially throttle throughput [4, 5].
-
-> Despite the architectural promise of such crossbar arrays, widespread adoption remains bottlenecked by a “Hardware Wall” rooted in the physical limitations of conventional NVM devices.
-
-> Re-examining classical continuous state assumptions of memristive systems [13–15], Goswami and coworkers [16–19] demonstrated that charge disproportionation in baseline [RuIIL2](BF4)2 bis-azo-aromatic complexes (with mobile BF− 4 counterions, r = 2.18 Å) resolves this bottleneck alongside related molecular computing architectures [20].
-
-**HyVox: Rethinking Low-Power Voice Intelligence towards Neuromorphic-von Neumann Edge Computing** ([2611.03735](https://arxiv.org/abs/2611.03735)), 9 limitation sentences extracted, e.g.:
-
-> Two questions remain open: how to learn a speaker embedding that generalizes to unseen speakers within this fixed hardware budget, and how to design a system that combines the low-energy inference of a neuromorphic chip with the general-purpose compute that open-set recognition requires.
-
-> Each of these steps removes speaker information that training must recover. • The gap between the trained network and the chip.
-
-> HTA mitigates this bottleneck with two projected skip connections.
-
-> Fixed timescales also force a trade-off between the two metrics.
-
 
 ## 4. Inter-Domain Cross-Pollination
 
@@ -337,6 +294,6 @@ Sentences from sampled abstracts that contain open-problem, bottleneck or limita
 1. Sampling: 9 sub-theme queries x (5 most relevant + 3 most recent) via the arXiv API, deduplicated.
 2. Volume telemetry: arXiv `totalResults` per query x 4 time windows; concept singles, pairs and their union.
 3. Coverage = observed pair count / size of the smaller literature; lift = observed / (count_a x count_b / union count).
-4. Limitation mining: regex over abstracts (and the full text of the 2 newest PDFs) for open-problem language.
-5. Interpretation layer: `frontier_knowledge.py`, printed next to each data check. Verdicts are mechanical.
+4. Limitation mining: regex over abstracts for open-problem language.
+5. Verdicts are computed mechanically from the counts; interpretation is analyst judgment.
 Limitations: keyword search misses synonyms; arXiv is not the whole literature (chemistry especially); the 2024-26 window ends at the crawl date; counts measure attention, not progress.

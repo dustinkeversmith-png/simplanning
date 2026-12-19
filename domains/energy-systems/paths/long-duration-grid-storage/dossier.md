@@ -1,6 +1,6 @@
 # Long-Duration Non-Lithium Grid Storage Chemistry: Triad-Tension Dossier
 
-*Generated 2026-11-05 by `deep_physics_frontier.py`. Corpus: 97 relevant papers (sources: semantic_scholar 77, arxiv 20). Evidence types: simulation 6, unspecified 41, measured 35, both 15.*
+*Generated 2026-11-05. Corpus: 97 relevant papers (sources: semantic_scholar 77, arxiv 20). Evidence types: simulation 6, unspecified 41, measured 35, both 15.*
 
 ## 1. The triad
 
@@ -57,26 +57,7 @@ HER-suppressing additives can leach or deplete. Long-term additive inventory is 
 
 $/kWh claims are often materials-only, while balance of plant dominates at low energy cost.
 
-## 6. Author-stated limitations (abstracts, newest first)
-
-- (2026, [doi](https://doi.org/10.20961/equilibrium.v10i1.122378)) "However, increasing the current to 0.70 A decreased the removal efficiency, presumably because of competing reactions, including hydrogen evolution and H₂O₂ decomposition."
-- (2026, [doi](https://doi.org/10.1002/anie.5007458)) "The development of aqueous iron-metal batteries (AIBs) is critically hindered by the severe parasitic hydrogen evolution reaction (HER) at the anodes and the resulting structural degradation of the cathode."
-- (2026, [doi](https://doi.org/10.1002/rar2.70454)) "However, severe hydrogen evolution reaction (HER) occurs during cycling, which significantly impacts battery lifespan."
-- (2026, [doi](https://doi.org/10.1039/d6sc04548k)) "In aqueous iron-ion batteries, the reversible plating and stripping of iron anodes are hindered by the hydrogen evolution reaction (HER), which is thermodynamically favored over Fe2+ electroplating in acidic electrolytes."
-- (2026, [doi](https://doi.org/10.1149/ma2026-012207mtgabs)) "However, practical implementation has been hindered by parasitic hydrogen evolution during charging and the accumulation of electrochemically inactive Fe
- 3
- O
- 4
- during discharge."
-- (2026, [doi](https://doi.org/10.1149/ma2026-0158131mtgabs)) "Despite the high theoretical capacity afforded by 3-electron transfer at the iron anode, the usable capacity of the cell is limited by the parasitic hydrogen evolution reaction (HER) on charge."
-- (2026, [doi](https://doi.org/10.1002/adfm.202531076)) "However, their development is hindered by dendrite growth, hydrogen evolution reaction (HER) at the anode, and low discharge voltage."
-- (2026, [doi](https://doi.org/10.1155/er/9360911)) "However, the deactivation of iron‐based active materials caused by passivation and hydrogen evolution reaction (HER) during cyclic charge–discharge processes severely limits their rate performance and cycling stability."
-- (2026, [doi](https://doi.org/10.1039/d6mh01712f)) "While promising for grid-scale energy storage, redox flow batteries (RFBs) are hindered by ion-exchange membranes that are costly, impose conductivity-selectivity trade-offs, and undergo long-term degradation."
-- (2026, [doi](https://doi.org/10.3390/su182110961)) "Third, it synthesizes cost and emissions outcomes across case studies, identifying a consistent trade-off between low-cost partial diesel offset and high-cost full site decarbonization."
-- (2026, [doi](https://doi.org/10.1002/adma.75512)) "However, insufficient energy efficiency and power density limit practical deployment, while the interfacial kinetic origin of these losses remains unclear."
-- (2026, [doi](https://doi.org/10.1002/adma.75512)) "Here, we identify sluggish outer-sphere electron-transfer kinetics of Fe-chelate anolytes as a key kinetic bottleneck governing polarization in alkaline AIRFBs and further link this bottleneck to limited outer Helmholtz plane (OHP)-region accessibility and weak interfacial electronic coupling."
-
-## 7. Falsifiable hypotheses
+## 6. Falsifiable hypotheses
 
 ### LDES-H1
 - **Hypothesis:** Iron anodes with sulfide additives lose less than 1% capacity per week to self-discharge over a 12-week rest, while additive-free controls lose more than 5% per week.
@@ -85,23 +66,6 @@ $/kWh claims are often materials-only, while balance of plant dominates at low e
 ### LDES-H2
 - **Hypothesis:** HER current measured by gas chromatography during rest correlates with capacity loss (r > 0.8), so in-situ H2 measurement can replace months-long capacity tests as a screening metric.
 - **Falsified if:** Correlation below 0.5 across additive formulations.
-
-## 8. Protocol
-
-**Objective.** Quantify calendar self-discharge and HER for low-cost iron electrodes over months, not cycles.
-
-**Rig.**
-- Sealed three-electrode cells with headspace gas sampling (GC-TCD for H2)
-- Multichannel potentiostat, temperature-controlled chamber
-- Additive matrix: none, Bi2S3, FeS, organosulfur, at 2-3 loadings
-
-**Metrics.** Self-discharge (%/week); H2 evolution rate (umol/h/cm2); Coulombic and round-trip efficiency; Additive concentration over time (ICP)
-
-**Kill criteria.**
-- Self-discharge > 2%/week with best additive
-- Round-trip efficiency below 40% at C/100
-
-**Timeline / cost.** 6 months (12-week rest + screening), ~$80-150k.
 
 ## Appendix: most-cited papers in corpus
 

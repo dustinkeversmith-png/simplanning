@@ -18,14 +18,13 @@ domains/             one folder per research domain
       <path>/
         README.md    path card: question, status, hypotheses, next steps
         dossier.md   evidence: literature probes, verdicts, hypotheses
-        protocol.md  experiment plan with kill criteria (optional)
+        protocol.md  experiment plan with kill criteria
         notes.md     running log as work happens (optional)
 syntheses/           cross-domain reports (global ranking, protocol portfolio)
 ventures/            venture notes: turning findings into projects or companies
 inbox/               quick-capture: raw ideas not yet sorted
 templates/           copy these to start any new note
 scripts/new.sh       optional helper that copies a template for you
-archive/             retired material: knowledge graph JSON, run logs, pipeline notes
 ```
 
 ## Domains
@@ -62,4 +61,4 @@ All of this works by copying a file from [`templates/`](templates/). [`scripts/n
 
 ## Provenance and caveats
 
-The current documents came from automated literature passes in Nov 2026 (arXiv, Semantic Scholar, OpenAlex, Crossref). Their provenance lines name scripts that no longer live in this repo; see [`archive/PIPELINE.md`](archive/PIPELINE.md). Literature counts measure **attention, not progress**, they miss synonyms, and chemistry is under-indexed on arXiv. Impact and feasibility scores are analyst judgments; verdicts were computed mechanically from the data.
+The current documents came from automated literature passes in Nov 2026 (arXiv, Semantic Scholar, OpenAlex, Crossref). That tooling was retired when the repo became a plain research HQ; it, the raw corpora, the knowledge-graph JSON and the run logs survive only in git history (commit `b361911` and earlier). Literature counts measure **attention, not progress**, they miss synonyms, and chemistry is under-indexed on arXiv. Impact and feasibility scores are analyst judgments; verdicts were computed mechanically from the data.
